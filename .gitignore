@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Local workspace / agent skills & Vercel link
+.agents/
+.vercel/
+
+# Legacy duplicate folder & local course documents
+presentation/
+*.pdf
+*.docx
+*.pptx
+build_ppt.py
+introductory_label.md
+.vercel
+.env*

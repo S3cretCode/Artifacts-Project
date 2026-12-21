@@ -10,21 +10,31 @@
 
 <body>
 
+  <!-- Floating Fullscreen Toggle -->
+  <button type="button" class="fullscreen-btn" id="fullscreenBtn" aria-label="Enter fullscreen mode" aria-pressed="false" title="Toggle fullscreen (F)">
+    <svg id="fsEnterIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    </svg>
+    <svg id="fsExitIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+      <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+    </svg>
+  </button>
+
   <!-- Floating Hamburger Button -->
-  <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation">
+  <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-overlay">
     <div class="hamburger-line"></div>
     <div class="hamburger-line"></div>
     <div class="hamburger-line"></div>
   </button>
 
   <!-- Navigation Overlay -->
-  <div class="nav-overlay" id="nav-overlay">
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true">
     <div class="nav-menu">
       <div class="nav-menu-title">Exhibition Navigation</div>
       <a href="#" class="nav-link" data-slide="0">Title Slide</a>
       <a href="#" class="nav-link" data-slide="1">Curatorial Statement</a>
       <a href="#" class="nav-link" data-slide="2">Exhibition Overview</a>
-      
+
       <a href="#" class="nav-link" data-slide="3">
         1600s: The Canoe
         <span class="nav-link-sub">Birchbark Canoe Gallery</span>
@@ -45,130 +55,127 @@
         2003: The BlackBerry
         <span class="nav-link-sub">Smartphone Gallery</span>
       </a>
-      
+
       <a href="#" class="nav-link" data-slide="13">Exhibition Summary</a>
       <a href="#" class="nav-link" data-slide="15">Works Cited</a>
     </div>
   </div>
 
-  <canvas id="bgCanvas"></canvas>
-  <div class="bg-glow gold"></div>
-  <div class="bg-glow blue"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-glow gold" aria-hidden="true"></div>
+  <div class="bg-glow blue" aria-hidden="true"></div>
 
   <!-- ============ SLIDE 1: TITLE ============ -->
   <section class="slide title-slide active" id="slide-0">
     <h1 class="anim-2">400 Years of Canadian Technology</h1>
     <div class="gold-line anim-3"></div>
-    <p class="subtitle anim-3">Five artifacts that engineered a nation, the journey from birch bark to BlackBerry</p>
+    <p class="subtitle anim-3">Five artifacts across four centuries, from birch bark to BlackBerry</p>
     <p class="year-range anim-3">1600s to Present</p>
-    <p class="credit anim-3">By Aayan Sikri - Interdisciplinary Courses</p>
+    <p class="credit anim-3">By Aayan Sikri · Interdisciplinary Studies</p>
   </section>
 
   <!-- ============ SLIDE 2: CURATORIAL INTRODUCTION ============ -->
-  <section class="slide intro-slide" id="slide-intro">
+  <section class="slide intro-slide" id="slide-1">
     <div class="intro-container">
       <div class="intro-left anim-1">
-        <span class="panel-header" style="margin-bottom:5px"><span class="era-badge">Curatorial Introduction</span></span>
+        <div class="panel-header" style="margin-bottom:8px"><span class="era-badge">Curatorial Introduction</span></div>
         <h2>Exhibition Theme</h2>
-        <p class="body-text" style="margin-top: 15px; font-size: 1.02rem; line-height: 1.6; color:#ddd; font-weight:300">
-          What defines a nation? Is it its borders, its laws, or the tools its people use to navigate the landscape? 
-          This exhibition explores Canada’s complex history through the lens of technology. 
-          As a curator, I believe that technology does not just help us in our daily lives, it dictates how we perceive, organize, and transform our environment. 
-          Depending on how it is deployed, technology can serve as a catalyst for sovereign independence, a bridge across vast distances, or a cause of social displacement.
+        <p class="body-text" style="margin-top:14px;color:#ddd">
+          What defines a country? People usually think of borders, laws, or major wars, but I wanted to look at Canadian history through the tools people built to deal with the geography around them.
+          Technology does more than help with daily tasks. It changes how people travel, work, and relate to the land.
+          Depending on who controls it, a tool can support political independence, connect far-apart communities, or push other groups aside.
         </p>
-        <p class="body-text" style="margin-top: 15px; font-size: 1.02rem; line-height: 1.6; color:#ddd; font-weight:300">
-          Using the historical framework of <strong>Continuity and Change</strong>, we trace a four-century trajectory of the technologies that have shaped Canada. 
-          You will witness a shift in materials and scale, ranging from organic cedar and birch bark, to industrial iron and copper, all the way to aerospace alloys and silicon. 
-          Yet, beneath these changes lies a continuous theme: Canada’s struggle to overcome its geographic challenges, assert political sovereignty, and reconcile the ethical costs of national expansion.
+        <p class="body-text" style="margin-top:15px;color:#ddd">
+          Using the historical framework of <strong>Continuity and Change</strong>, this exhibition follows five objects over four centuries.
+          The materials shift from birch bark and cedar, to iron and copper, to carbon fibre and silicon.
+          Even with those changes, a similar pattern keeps showing up: overcoming huge distances, building an independent economy, and dealing with the real costs of expansion.
         </p>
       </div>
       <div class="intro-right anim-2">
         <div class="curator-card">
           <div class="curator-title">Curatorial Statement</div>
           <div class="curator-field"><strong>Historical Lens</strong>Continuity and Change</div>
-          <div class="curator-field"><strong>Theme</strong>The advancement of technological systems throughout Canadian history</div>
-          <div class="curator-field"><strong>Inspiration</strong>A technology background driving the belief that tools significantly impact how humans interact and understand the environment around them.</div>
+          <div class="curator-field"><strong>Theme</strong>How practical tools and engineering changed Canadian life over 400 years</div>
+          <div class="curator-field"><strong>Inspiration</strong>My interest in technology and the belief that tools shape how people interact with and understand the world around them.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ SLIDE 3: OVERVIEW ============ -->
-  <section class="slide overview-slide" id="slide-1">
-    <div style="width:100%;max-width:1000px">
+  <section class="slide overview-slide" id="slide-2">
+    <div class="overview-inner">
       <h2 class="anim-1">Exhibition Overview</h2>
-      <p class="body-text anim-2" style="max-width:700px;margin:12px 0 25px;color:#aaa">This exhibition traces Canada's
-        identity through five defining technologies, with each answering one of Murray Sinclair's guiding questions regarding
-        national identity.</p>
+      <p class="body-text anim-2" style="max-width:700px;margin:10px 0 22px;color:#b0aca4">This exhibition traces Canada's identity through five defining technologies, with each answering one of Murray Sinclair's guiding questions about national identity.</p>
       <div class="timeline anim-3">
-        <div class="timeline-item" onclick="goTo(3)">
-          <span class="timeline-era">1600s–1700s</span>
+        <button type="button" class="timeline-item" onclick="goTo(3)">
+          <span class="timeline-era">1600s-1700s</span>
           <div>
             <div class="timeline-title">The Birchbark Canoe</div>
             <div class="timeline-desc">"Where do I come from?" (First Peoples and Nouvelle-France)</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(5)">
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(5)">
           <span class="timeline-era">1853</span>
           <div>
             <div class="timeline-title">The Steam Locomotive <span style="color:#c9a84c">("Toronto" Engine)</span></div>
             <div class="timeline-desc">"Where am I going?" (British North America)</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(7)">
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(7)">
           <span class="timeline-era">1906</span>
           <div>
             <div class="timeline-title">The Hydroelectric Generator Turbine</div>
             <div class="timeline-desc">"Why am I here?" (Becoming a Sovereign Nation)</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(9)">
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(9)">
           <span class="timeline-era">1981</span>
           <div>
             <div class="timeline-title">The Canadarm <span style="color:#c9a84c">(SRMS)</span></div>
             <div class="timeline-desc">"Who am I?" (Achievements and Challenges)</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(11)">
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(11)">
           <span class="timeline-era">2003</span>
           <div>
             <div class="timeline-title">The BlackBerry Smartphone <span style="color:#c9a84c">(RIM 6210)</span></div>
             <div class="timeline-desc">"Who am I?" (Defining Contemporary Canada)</div>
           </div>
-        </div>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 3: CANOE IMAGES ============ -->
-  <section class="slide image-slide" id="slide-2">
+  <!-- ============ SLIDE 4: CANOE IMAGES ============ -->
+  <section class="slide image-slide" id="slide-3">
     <h2 class="anim-1">The Birchbark Canoe</h2>
-    <p class="slide-era anim-2">First Peoples & Nouvelle-France · 1600s–1700s</p>
+    <p class="slide-era anim-2">First Peoples &amp; Nouvelle-France · 1600s-1700s</p>
     <div class="image-grid three anim-3">
       <div class="img-card"><img src="images/birchbark_canoe_1780679665378.png" alt="Birchbark canoe museum display">
-        <div class="caption">A museum display detailing the white cedar frame and birch bark hull</div>
+        <div class="caption">A museum display showing the white cedar frame and birch bark hull</div>
       </div>
       <div class="img-card"><img src="images/canoe_detail_1780679740366.png" alt="Canoe construction detail">
         <div class="caption">Detail: Spruce root stitching (watap) sealed with boiled pine resin</div>
       </div>
       <div class="img-card"><img src="images/canoe_waterway_1780679753421.png" alt="Canoe on Canadian waterway">
-        <div class="caption">Navigating the boreal waterways, which established the foundation of the fur trade</div>
+        <div class="caption">Navigating the boreal waterways that later supported the fur trade</div>
       </div>
       <div class="fun-fact-card">
         <h4>Did You Know?</h4>
         <div class="divider"></div>
-        <div class="fact-text">Indigenous builders did not use nails or metal fasteners. Instead, the white cedar ribs were bent using boiling water and stitched together using split spruce roots. This helped create a structure that was both incredibly strong and flexible enough to bounce off river rocks.</div>
+        <div class="fact-text">Indigenous builders did not use nails or metal fasteners. Instead, the white cedar ribs were bent using boiling water and stitched together with split spruce roots. This created a hull that was light enough to carry between lakes and flexible enough to handle river rocks.</div>
         <div class="continue-hint">Tap anywhere or press space to continue</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 4: CANOE DIDACTIC ============ -->
-  <section class="slide" id="slide-3">
+  <!-- ============ SLIDE 5: CANOE DIDACTIC ============ -->
+  <section class="slide" id="slide-4">
     <div class="panel-slide">
       <div class="panel-content">
         <div class="panel-header anim-1">
-          <span class="era-badge">First Peoples & Nouvelle-France · 1600s–1700s</span>
+          <span class="era-badge">First Peoples &amp; Nouvelle-France · 1600s-1700s</span>
           <h2>The Birchbark Canoe</h2>
           <p class="murray-q">"Where do I come from?"</p>
         </div>
@@ -179,45 +186,40 @@
           </div>
           <div class="info-item">
             <div class="info-label">Origin</div>
-            <div class="info-value">Eastern Woodlands (Eastern Canada) & boreal forest regions</div>
+            <div class="info-value">Eastern Woodlands (Eastern Canada) &amp; boreal forest regions</div>
           </div>
           <div class="info-item">
             <div class="info-label">Materials</div>
-            <div class="info-value">White cedar frame, birch bark hull, spruce root stitching (watap), pine/spruce resin
-              sealant</div>
+            <div class="info-value">White cedar frame, birch bark hull, spruce root stitching (watap), pine or spruce resin sealant</div>
           </div>
           <div class="info-item">
             <div class="info-label">Period</div>
-            <div class="info-value">1600s–1700s (and centuries prior)</div>
+            <div class="info-value">1600s-1700s (and centuries prior)</div>
           </div>
           <div class="info-item">
             <div class="info-label">Builders</div>
-            <div class="info-value">Algonquin, Anishinaabe, Haudenosaunee & Wolastoqiyik nations</div>
+            <div class="info-value">Algonquin, Anishinaabe, Haudenosaunee &amp; Wolastoqiyik nations</div>
           </div>
           <div class="info-item">
             <div class="info-label">Users</div>
-            <div class="info-value">Indigenous nations; later French & British voyageurs, explorers, fur traders</div>
+            <div class="info-value">Indigenous nations; later French &amp; British voyageurs, explorers, fur traders</div>
           </div>
           <div class="info-item" style="grid-column:1/-1">
             <div class="info-label">Function</div>
-            <div class="info-value">Navigated complex, shallow, rapid-filled river networks. Lightweight design allowed
-              portaging between water systems.</div>
+            <div class="info-value">Navigated shallow, rapid-filled river networks. Its lightweight design let paddlers portage (carry the boat overland) between water systems.</div>
           </div>
         </div>
         <div class="significance anim-3">
           <h3>Historical Significance</h3>
-          <p>This artifact represents the foundational transportation technology of early Canada. The early Canadian
-            resource economy (the fur trade) and European exploration were mainly dependent on existing Indigenous
-            engineering. Without this technology, navigating the Canadian interior during the
-            Nouvelle-France era would have been impossible.</p>
+          <p>This artifact was the core transportation technology of early Canada. The early resource economy (the fur trade) and European exploration depended directly on existing Indigenous engineering. Without it, navigating the Canadian interior during the Nouvelle-France era would have been nearly impossible.</p>
         </div>
       </div>
       <div class="panel-image"><img src="images/birchbark_canoe_1780679665378.png" alt="Birchbark Canoe"></div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 5: LOCOMOTIVE IMAGES ============ -->
-  <section class="slide image-slide" id="slide-4">
+  <!-- ============ SLIDE 6: LOCOMOTIVE IMAGES ============ -->
+  <section class="slide image-slide" id="slide-5">
     <h2 class="anim-1">The Steam Locomotive</h2>
     <p class="slide-era anim-2">British North America · 1853</p>
     <div class="image-grid three anim-3">
@@ -225,27 +227,27 @@
         <div class="caption">The "Toronto" Engine: the first steam locomotive built entirely in Canada in 1853</div>
       </div>
       <div class="img-card"><img src="images/locomotive_detail_1780679831132.png" alt="Locomotive wheel detail">
-        <div class="caption">Detail: Cast iron driving wheels, steel pistons & brass fittings</div>
+        <div class="caption">Detail: Cast iron driving wheels, steel pistons &amp; brass fittings</div>
       </div>
       <div class="img-card"><img src="https://www.metismuseum.ca/media/preview2.php?id=01819&maxwidth=820&maxheight=600" alt="Canadian railway expansion">
-        <div class="caption">Railway expansion across British North America, an important step in connecting North America</div>
+        <div class="caption">Railway expansion across British North America</div>
       </div>
       <div class="fun-fact-card">
         <h4>Did You Know?</h4>
         <div class="divider"></div>
-        <div class="fact-text">The steam locomotive was named <i>Toronto</i> by the Ontario, Simcoe, and Huron Railroad to celebrate the milestone of manufacturing the first steam engine entirely in Canada. Prior to 1853, all locomotives had to be imported from Great Britain or the United States, so naming it after the city was a statement of local industrial capability and civic pride.</div>
+        <div class="fact-text">The Ontario, Simcoe, and Huron Railroad named this locomotive <i>Toronto</i> because it was the first steam engine built completely in Canada. Before 1853, every locomotive had to be imported from Great Britain or the United States, so naming it after the city showed that local workshops could now build heavy machinery themselves.</div>
         <div class="continue-hint">Tap anywhere or press space to continue</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 6: LOCOMOTIVE DIDACTIC ============ -->
-  <section class="slide" id="slide-5">
+  <!-- ============ SLIDE 7: LOCOMOTIVE DIDACTIC ============ -->
+  <section class="slide" id="slide-6">
     <div class="panel-slide">
       <div class="panel-content">
         <div class="panel-header anim-1">
           <span class="era-badge">British North America · 1853</span>
-          <h2>The Steam Locomotive <span style="font-size:.6em;opacity:.7">(The "Toronto" Engine)</span></h2>
+          <h2>The Steam Locomotive <span style="font-size:.62em;opacity:.75;font-style:italic">(The "Toronto" Engine)</span></h2>
           <p class="murray-q">"Where am I going?"</p>
         </div>
         <div class="info-grid anim-2">
@@ -255,7 +257,7 @@
           </div>
           <div class="info-item">
             <div class="info-label">Origin</div>
-            <div class="info-value">Toronto, Ontario: built at James Good's Toronto Locomotive Works</div>
+            <div class="info-value">Toronto, Ontario (James Good's Toronto Locomotive Works)</div>
           </div>
           <div class="info-item">
             <div class="info-label">Materials</div>
@@ -267,32 +269,28 @@
           </div>
           <div class="info-item">
             <div class="info-label">Makers</div>
-            <div class="info-value">Industrial machinists, engineers & blacksmiths at early urban foundries (metal factories)</div>
+            <div class="info-value">Machinists, engineers &amp; blacksmiths at early urban foundries (metal factories)</div>
           </div>
           <div class="info-item">
             <div class="info-label">Users</div>
-            <div class="info-value">Railway operators, shipping companies & early Canadian passengers</div>
+            <div class="info-value">Railway operators, shipping companies &amp; early Canadian passengers</div>
           </div>
           <div class="info-item" style="grid-column:1/-1">
             <div class="info-label">Function</div>
-            <div class="info-value">Hauled heavy freight, raw agricultural materials & passengers across large distances
-              using high-pressure steam power.</div>
+            <div class="info-value">Hauled heavy freight, farm products &amp; passengers across long distances using high-pressure steam power.</div>
           </div>
         </div>
         <div class="significance anim-3">
           <h3>Historical Significance</h3>
-          <p>Steam locomotive technology was both the political and physical foundation of Confederation. It allowed
-            scattered colonies around Canada to unite into a single dominion through promised rail connections (the Intercolonial and
-            Canadian Pacific Railway). It represents Canada's push to overcome geographic distance, though
-            it directly accelerated the displacement of Indigenous populations in the West.</p>
+          <p>Steam rail made Confederation physically realistic. Promised lines like the Intercolonial and Canadian Pacific Railway gave scattered colonies a reason to join into one country. However, pushing tracks west also sped up the displacement of Indigenous populations and relied on exploited immigrant workers.</p>
         </div>
       </div>
       <div class="panel-image"><img src="https://torontorailwaymuseum.com/wp-content/uploads/2021/01/unnamed-6.jpg" alt="Steam Locomotive"></div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 7: HYDRO IMAGES ============ -->
-  <section class="slide image-slide" id="slide-6">
+  <!-- ============ SLIDE 8: HYDRO IMAGES ============ -->
+  <section class="slide image-slide" id="slide-7">
     <h2 class="anim-1">The Hydroelectric Generator Turbine</h2>
     <p class="slide-era anim-2">Becoming a Sovereign Nation · 1906</p>
     <div class="image-grid three anim-3">
@@ -300,23 +298,22 @@
         <div class="caption">Generator turbine at the Toronto Power Generating Station, Niagara Falls</div>
       </div>
       <div class="img-card"><img src="images/hydro_copper_coils_1780679843339.png" alt="Copper coil windings">
-        <div class="caption">Detail: Massive copper coil windings converting kinetic energy to electricity</div>
+        <div class="caption">Detail: Copper coil windings converting spinning motion into electricity</div>
       </div>
-      <div class="img-card"><img src="https://www.niagaraparks.com/media/2023/10/0-T-c04-op2-02.jpg"
-          alt="Toronto Power Station exterior">
-        <div class="caption">Toronto Power Generating Station, featuring Beaux-Arts architecture at Niagara Falls</div>
+      <div class="img-card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/Exterior_of_Toronto_Power_Generating_Station.jpg" alt="Toronto Power Station exterior">
+        <div class="caption">Toronto Power Generating Station along the Niagara River (Beaux-Arts stone facade)</div>
       </div>
       <div class="fun-fact-card">
         <h4>Did You Know?</h4>
         <div class="divider"></div>
-        <div class="fact-text">The Toronto Power Generating Station was designed by E.J. Lennox in the Beaux-Arts architectural style to resemble a Roman temple, reflecting the era's belief that electricity was a form of civic divinity.</div>
+        <div class="fact-text">Architect E.J. Lennox designed the Toronto Power Generating Station in the Beaux-Arts style so it looked like a classical stone hall rather than an ordinary factory, reflecting how people at the time saw electricity as a major civic milestone.</div>
         <div class="continue-hint">Tap anywhere or press space to continue</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 8: HYDRO DIDACTIC ============ -->
-  <section class="slide" id="slide-7">
+  <!-- ============ SLIDE 9: HYDRO DIDACTIC ============ -->
+  <section class="slide" id="slide-8">
     <div class="panel-slide">
       <div class="panel-content">
         <div class="panel-header anim-1">
@@ -335,7 +332,7 @@
           </div>
           <div class="info-item">
             <div class="info-label">Materials</div>
-            <div class="info-value">Structural steel, cast-iron housing, thousands of feet of copper coil wiring</div>
+            <div class="info-value">Structural steel, cast-iron housing, long coils of copper wiring</div>
           </div>
           <div class="info-item">
             <div class="info-label">Year</div>
@@ -343,35 +340,31 @@
           </div>
           <div class="info-item">
             <div class="info-label">Makers</div>
-            <div class="info-value">Industrial electrical engineering firms & heavy machinery plants</div>
+            <div class="info-value">Industrial electrical engineering firms &amp; heavy machinery plants</div>
           </div>
           <div class="info-item">
             <div class="info-label">Users</div>
-            <div class="info-value">Ontario Hydro & industrial factory operators & Canadian citizens</div>
+            <div class="info-value">Ontario Hydro, industrial factory operators &amp; city residents</div>
           </div>
           <div class="info-item" style="grid-column:1/-1">
             <div class="info-label">Function</div>
-            <div class="info-value">Captured the kinetic energy of falling river water, converting it into
-              high-voltage electrical energy to power growing cities and manufacturing sectors.</div>
+            <div class="info-value">Used falling river water to spin turbines and generate high-voltage alternating current (AC) electricity for growing cities and factories.</div>
           </div>
         </div>
         <div class="significance anim-3">
           <h3>Historical Significance</h3>
-          <p>Hydroelectric technology transformed Canada from a resource-exporting colony into an independent
-            industrial superpower. The ability to produce cheap and abundant electricity gave Canada economic
-            sovereignty from American and British coal imports. This power fueled the factories, mines, and mills that
-            established Canada's modern infrastructure and position on the world stage.</p>
+          <p>Hydroelectric power helped southern Ontario shift away from imported American and British coal. Cheap, reliable local electricity lowered costs for factories, mines, and streetcars, giving Canada stronger economic independence. At the same time, water diversion altered river ecosystems and affected nearby Indigenous lands.</p>
         </div>
       </div>
       <div class="panel-image"><img src="images/hydro_turbine_1780679688166.png" alt="Hydro-Electric Turbine"></div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 9: CANADARM IMAGES ============ -->
-  <section class="slide image-slide" id="slide-8">
+  <!-- ============ SLIDE 10: CANADARM IMAGES ============ -->
+  <section class="slide image-slide" id="slide-9">
     <h2 class="anim-1">The Canadarm (SRMS)</h2>
-    <p class="slide-era anim-2">Achievements & Challenges · 1981</p>
-    <div class="image-grid two anim-3" style="max-width:900px">
+    <p class="slide-era anim-2">Achievements &amp; Challenges · 1981</p>
+    <div class="image-grid two anim-3">
       <div class="img-card"><img src="images/canadarm_space_1780679700830.png" alt="Canadarm deployed in space">
         <div class="caption">Canadarm deployed from the Space Shuttle cargo bay with Earth visible below</div>
       </div>
@@ -381,19 +374,19 @@
       <div class="fun-fact-card">
         <h4>Did You Know?</h4>
         <div class="divider"></div>
-        <div class="fact-text">Despite being 50 feet in length and weighing 900 pounds, the Canadarm was designed to move with high precision in zero gravity. On Earth, however, it was so lightweight relative to its length that it could not even support its own weight!</div>
+        <div class="fact-text">Even though the Canadarm was 50 feet long and weighed 900 pounds, it was built specifically for zero gravity (where objects feel weightless). On Earth, its motors could not even support the arm's own weight without rigs holding it up.</div>
         <div class="continue-hint">Tap anywhere or press space to continue</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 10: CANADARM DIDACTIC ============ -->
-  <section class="slide" id="slide-9">
+  <!-- ============ SLIDE 11: CANADARM DIDACTIC ============ -->
+  <section class="slide" id="slide-10">
     <div class="panel-slide">
       <div class="panel-content">
         <div class="panel-header anim-1">
-          <span class="era-badge">Achievements & Challenges · 1981</span>
-          <h2>The Canadarm <span style="font-size:.6em;opacity:.7">(SRMS)</span></h2>
+          <span class="era-badge">Achievements &amp; Challenges · 1981</span>
+          <h2>The Canadarm <span style="font-size:.62em;opacity:.75;font-style:italic">(SRMS)</span></h2>
           <p class="murray-q">"Who am I?"</p>
         </div>
         <div class="info-grid anim-2">
@@ -407,8 +400,7 @@
           </div>
           <div class="info-item">
             <div class="info-label">Materials</div>
-            <div class="info-value">Carbon fiber, titanium, stainless steel, aerospace circuitry, synthetic thermal
-              blankets</div>
+            <div class="info-value">Carbon fibre, titanium, stainless steel, aerospace circuitry, synthetic thermal blankets</div>
           </div>
           <div class="info-item">
             <div class="info-label">Period</div>
@@ -416,57 +408,53 @@
           </div>
           <div class="info-item">
             <div class="info-label">Makers</div>
-            <div class="info-value">SPAR Aerospace engineers (aerospace and technology company) with National Research Council of Canada (NRCC)</div>
+            <div class="info-value">Spar Aerospace engineers with the National Research Council of Canada (NRC)</div>
           </div>
           <div class="info-item">
             <div class="info-label">Users</div>
-            <div class="info-value">International NASA astronaut crews including Canadian astronauts</div>
+            <div class="info-value">International NASA astronaut crews, including Canadian astronauts</div>
           </div>
           <div class="info-item" style="grid-column:1/-1">
             <div class="info-label">Function</div>
-            <div class="info-value">Deployed on shuttles to capture, repair & launch satellites, maneuver astronauts
-              during spacewalks, and physically assemble the International Space Station.</div>
+            <div class="info-value">Deployed on shuttles to capture, repair &amp; launch satellites, move astronauts during spacewalks, and help assemble the International Space Station.</div>
           </div>
         </div>
         <div class="significance anim-3">
           <h3>Historical Significance</h3>
-          <p>The Canadarm redefined Canada's modern international identity as we know it. It shifted global perception
-            of Canada from a country focused on just raw natural resources to a sophisticated leader in technology, 
-            innovation, robotics, and space exploration. It remains an enduring icon of Canadian national pride and 
-            international scientific cooperation.</p>
+          <p>The Canadarm shifted how other countries saw Canada's economy. Instead of being known only for raw natural resources, Canada earned a reputation for precision robotics and aerospace engineering. It also secured seats for Canadian astronauts on future missions and led to Canadarm2.</p>
         </div>
       </div>
       <div class="panel-image"><img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Canadarm_1_-_STS-72.jpg" alt="Canadarm"></div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 11: BLACKBERRY IMAGES ============ -->
-  <section class="slide image-slide" id="slide-10">
+  <!-- ============ SLIDE 12: BLACKBERRY IMAGES ============ -->
+  <section class="slide image-slide" id="slide-11">
     <h2 class="anim-1">The BlackBerry Smartphone</h2>
     <p class="slide-era anim-2">Defining Contemporary Canada · 2003</p>
-    <div class="image-grid two anim-3" style="max-width:900px">
-      <div class="img-card"><img src="https://d-cb.jc-cdn.com/sites/crackberry.com/files/styles/large/public/article_images/2016/05/blackberry-6210-g2g-800.jpg" alt="BlackBerry 6210">
-        <div class="caption">BlackBerry 6210, the device that introduced innovative technology to Canada</div>
+    <div class="image-grid two anim-3">
+      <div class="img-card contain-light"><img src="https://d-cb.jc-cdn.com/sites/crackberry.com/files/styles/large/public/article_images/2016/05/blackberry-6210-g2g-800.jpg" alt="BlackBerry 6210">
+        <div class="caption">BlackBerry 6210: calls, text messaging, and email in one handheld device</div>
       </div>
-      <div class="img-card"><img src="https://images.stockcake.com/public/f/9/d/f9d00f5c-7186-4ad3-9dd0-93e41ff72134_large/busy-corporate-office-stockcake.jpg" alt="BlackBerry in use">
-        <div class="caption">The "CrackBerry" era, which transformed global corporate communication</div>
+      <div class="img-card"><img src="images/blackberry_culture_fixed.png" alt="BlackBerry in use">
+        <div class="caption">The "CrackBerry" era made constant mobile email part of office life</div>
       </div>
       <div class="fun-fact-card">
         <h4>Did You Know?</h4>
         <div class="divider"></div>
-        <div class="fact-text">The signature tactile keyboard was designed after research showed that physical clicks reduced typing errors, had better accuracy, and allowed for less use of data (better battery life). Its key shapes were modeled after tiny seeds, giving the device its fruit-inspired 'BlackBerry' name.</div>
+        <div class="fact-text">Research In Motion found that angled physical keys made thumb typing faster with fewer typos while keeping data use and battery drain low. Because the small black keys clustered together reminded marketers of tiny fruit seeds (drupelets), they named the device the BlackBerry.</div>
         <div class="continue-hint">Tap anywhere or press space to continue</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 12: BLACKBERRY DIDACTIC ============ -->
-  <section class="slide" id="slide-11">
+  <!-- ============ SLIDE 13: BLACKBERRY DIDACTIC ============ -->
+  <section class="slide" id="slide-12">
     <div class="panel-slide">
       <div class="panel-content">
         <div class="panel-header anim-1">
           <span class="era-badge">Defining Contemporary Canada · 2003</span>
-          <h2>The BlackBerry Smartphone <span style="font-size:.6em;opacity:.7">(RIM 6210)</span></h2>
+          <h2>The BlackBerry Smartphone <span style="font-size:.62em;opacity:.75;font-style:italic">(RIM 6210)</span></h2>
           <p class="murray-q">"Who am I?"</p>
         </div>
         <div class="info-grid anim-2">
@@ -480,174 +468,147 @@
           </div>
           <div class="info-item">
             <div class="info-label">Materials</div>
-            <div class="info-value">Injection-molded plastic, LCD glass screen, circuit board, copper wiring, microchip
-              processors</div>
+            <div class="info-value">Injection-moulded plastic, LCD glass screen, circuit board, copper wiring, microchips</div>
           </div>
           <div class="info-item">
             <div class="info-label">Year</div>
-            <div class="info-value">2003: the first to combine calls, email & SMS without headset</div>
+            <div class="info-value">2003: combined calls, email &amp; SMS without a headset</div>
           </div>
           <div class="info-item">
             <div class="info-label">Maker</div>
-            <div class="info-value">Research In Motion (RIM), BlackBerry</div>
+            <div class="info-value">Research In Motion (RIM), later renamed BlackBerry</div>
           </div>
           <div class="info-item">
             <div class="info-label">Users</div>
-            <div class="info-value">Company executives, politicians, world leaders & global citizens</div>
+            <div class="info-value">Office workers, company executives, politicians &amp; everyday consumers</div>
           </div>
           <div class="info-item" style="grid-column:1/-1">
             <div class="info-label">Function</div>
-            <div class="info-value">Wireless real-time "push" email delivery, text messaging, mobile web browsing &
-              instant communication via BlackBerry Messenger (BBM).</div>
+            <div class="info-value">Wireless real-time "push" email (messages arrived automatically), text messaging, basic web browsing &amp; BlackBerry Messenger (BBM).</div>
           </div>
         </div>
         <div class="significance anim-3">
           <h3>Historical Significance</h3>
-          <p>The BlackBerry 6210 put Canada at the center of the modern digital communication revolution,
-            further innovating on the concept of the modern smartphone. It represents contemporary Canada's role as
-            a global technology hub, illustrating how a Canadian invention permanently transformed the way our society
-            interacts and communicates across the world.</p>
+          <p>The BlackBerry 6210 put Waterloo, Ontario on the global tech map and helped define the early smartphone. It made always-on mobile work normal around the world, while also raising ongoing questions about work-life boundaries, privacy, e-waste, and mineral mining.</p>
         </div>
       </div>
       <div class="panel-image"><img src="images/blackberry_phone_1780679713599.png" alt="BlackBerry 6210"></div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 13: SUMMARY ============ -->
-  <section class="slide" id="slide-12">
-    <div style="width:100%;max-width:1000px;margin:0 auto;text-align:center">
-      <div class="maple-icon anim-1" style="display:inline-flex;justify-content:center;align-items:center;margin-bottom:25px">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2L22 12L12 22L2 12L12 2Z" fill="#c9a84c" opacity="0.8"/>
-        </svg>
-      </div>
+  <!-- ============ SLIDE 14: SUMMARY ============ -->
+  <section class="slide overview-slide" id="slide-13">
+    <div class="overview-inner" style="text-align:center">
       <h2 class="anim-1" style="margin-bottom:8px">Exhibition Summary</h2>
       <div class="gold-line anim-2"></div>
-      <p class="body-text anim-2" style="max-width:700px;margin:15px auto 30px;color:#aaa">From early watercraft systems to
-        global digital communication, these five artifacts showcase Canada's technological evolution, revealing a new narrative of Canadian identity.</p>
+      <p class="body-text anim-2" style="max-width:700px;margin:14px auto 26px;color:#b0aca4">From early watercraft to mobile email, these five artifacts show how Canada's technology shifted over four centuries.</p>
       <div class="timeline anim-3" style="text-align:left">
-        <div class="timeline-item" onclick="goTo(3)">
-          <span class="timeline-era" style="color:#c9a84c">1600s</span>
+        <button type="button" class="timeline-item" onclick="goTo(3)">
+          <span class="timeline-era">1600s</span>
           <div>
             <div class="timeline-title">Birchbark Canoe</div>
-            <div class="timeline-desc">Indigenous engineering built the foundation: organic, sustainable, and
-              brilliant.</div>
+            <div class="timeline-desc">Lightweight Indigenous engineering made early river travel and trade possible.</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(5)">
-          <span class="timeline-era" style="color:#c9a84c">1853</span>
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(5)">
+          <span class="timeline-era">1853</span>
           <div>
             <div class="timeline-title">Steam Locomotive</div>
-            <div class="timeline-desc">Iron and steam forged a confederation, uniting colonies across impossible
-              distances.</div>
+            <div class="timeline-desc">Domestic iron and steam rail linked distant colonies, at a real cost to Indigenous communities and workers.</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(7)">
-          <span class="timeline-era" style="color:#c9a84c">1906</span>
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(7)">
+          <span class="timeline-era">1906</span>
           <div>
             <div class="timeline-title">Hydro-Electric Turbine</div>
-            <div class="timeline-desc">Harnessing nature's power granted Canada economic sovereignty and industrial
-              independence.</div>
+            <div class="timeline-desc">Local Niagara power reduced reliance on imported coal and supported Canadian manufacturing.</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(9)">
-          <span class="timeline-era" style="color:#c9a84c">1981</span>
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(9)">
+          <span class="timeline-era">1981</span>
           <div>
             <div class="timeline-title">Canadarm</div>
-            <div class="timeline-desc">Reaching beyond the atmosphere, Canada proved itself a leader in global
-              innovation.</div>
+            <div class="timeline-desc">Canadian robotics became essential to Space Shuttle flights and international space projects.</div>
           </div>
-        </div>
-        <div class="timeline-item" onclick="goTo(11)">
-          <span class="timeline-era" style="color:#c9a84c">2003</span>
+        </button>
+        <button type="button" class="timeline-item" onclick="goTo(11)">
+          <span class="timeline-era">2003</span>
           <div>
             <div class="timeline-title">BlackBerry</div>
-            <div class="timeline-desc">A Canadian invention in every pocket, permanently reshaping how humanity
-              communicates.</div>
+            <div class="timeline-desc">A Waterloo invention normalized mobile email and helped launch the modern smartphone era.</div>
           </div>
-        </div>
+        </button>
       </div>
-      <p class="body-text anim-4" style="margin-top:25px;color:#888;font-style:italic">Each object answers one of Murray
-        Sinclair's questions; together, they answer all four.</p>
+      <p class="body-text anim-4" style="margin-top:22px;color:#9a958c;font-style:italic">Each object answers one of Murray Sinclair's questions; together, they answer all four.</p>
     </div>
   </section>
 
-  <!-- ============ SLIDE 14: THANK YOU ============ -->
-  <section class="slide title-slide" id="slide-13">
-    <div class="maple-icon anim-1" style="display:inline-flex;justify-content:center;align-items:center;margin-bottom:25px">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2L22 12L12 22L2 12L12 2Z" fill="#c9a84c" opacity="0.8"/>
-      </svg>
-    </div>
-    <h1 class="anim-2" style="font-size:clamp(2rem,4.5vw,3.5rem)">Thank You</h1>
+  <!-- ============ SLIDE 15: THANK YOU ============ -->
+  <section class="slide title-slide" id="slide-14">
+    <h1 class="anim-2" style="font-size:clamp(2.2rem,4.5vw,3.6rem)">Thank You</h1>
     <div class="gold-line anim-3"></div>
     <p class="subtitle anim-3">400 Years of Canadian Technology</p>
-    <p class="body-text anim-4" style="margin-top:20px;color:#888;max-width:500px;text-align:center">Five objects through the span of four
-      centuries. A journey of Canadian Ingenuity.</p>
-    <p class="credit anim-4" style="margin-top:30px">By Aayan Sikri - Interdisciplinary Course</p>
+    <p class="body-text anim-4" style="margin-top:18px;color:#a8a49c;max-width:520px;text-align:center">Five objects, four centuries, and a practical look at the tools that shaped how people lived and worked in Canada.</p>
+    <p class="credit anim-4" style="margin-top:28px">By Aayan Sikri · Interdisciplinary Studies</p>
   </section>
 
-  <!-- ============ SLIDE 15: WORKS CITED ============ -->
-  <section class="slide" id="slide-14">
+  <!-- ============ SLIDE 16: WORKS CITED ============ -->
+  <section class="slide" id="slide-15">
     <div style="width:100%;max-width:1100px;margin:0 auto">
       <h2 class="anim-1" style="text-align:center;margin-bottom:8px">Works Cited</h2>
       <div class="gold-line anim-2"></div>
       <div class="references-grid anim-3">
         <div class="ref-category">
           <h3>1. The Birchbark Canoe</h3>
-          <div class="ref-entry">Agency, Parks Canada. “Traditional Mi’kmaw Birchbark Canoes.” Parks Canada, Government of Canada, 6 May 2026, <a href="https://parks.canada.ca/pn-np/ns/kejimkujik/culture/autochtone-indigenous/canot-canoe" target="_blank" rel="noopener noreferrer">parks.canada.ca/pn-np/ns/kejimkujik/culture/autochtone-indigenous/canot-canoe</a>.</div>
-          <div class="ref-entry">Marsh, James H. “Birchbark Canoe.” The Canadian Encyclopedia, 29 May 2006, <a href="https://thecanadianencyclopedia.ca/en/article/birchbark-canoe" target="_blank" rel="noopener noreferrer">thecanadianencyclopedia.ca/en/article/birchbark-canoe</a>.</div>
+          <div class="ref-entry">Agency, Parks Canada. "Traditional Mi'kmaw Birchbark Canoes." <i>Parks Canada</i>, Government of Canada, 6 May 2026, <a href="https://parks.canada.ca/pn-np/ns/kejimkujik/culture/autochtone-indigenous/canot-canoe" target="_blank" rel="noopener noreferrer">parks.canada.ca/pn-np/ns/kejimkujik/culture/autochtone-indigenous/canot-canoe</a>.</div>
+          <div class="ref-entry">Marsh, James H. "Birchbark Canoe." <i>The Canadian Encyclopedia</i>, 29 May 2006, <a href="https://thecanadianencyclopedia.ca/en/article/birchbark-canoe" target="_blank" rel="noopener noreferrer">thecanadianencyclopedia.ca/en/article/birchbark-canoe</a>.</div>
         </div>
         <div class="ref-category">
           <h3>2. The Steam Locomotive ("Toronto" Engine)</h3>
-          <div class="ref-entry">Institute, Gabriel Dumont. “Canada, Canadian Pacific Railway, 1885.” The Virtual Museum of Métis History and Culture, Gabriel Dumont Institute, 15 Sept. 2009, <a href="https://www.metismuseum.ca/resource.php/01819" target="_blank" rel="noopener noreferrer">www.metismuseum.ca/resource.php/01819</a>.</div>
-          <div class="ref-entry">Morningstar, Brian. “A Locomotive Called Toronto.” Toronto Railway Museum, Toronto Railway Historical Association, 8 Apr. 2021, <a href="https://torontorailwaymuseum.com/locomotive-called-toronto/" target="_blank" rel="noopener noreferrer">torontorailwaymuseum.com/locomotive-called-toronto/</a>.</div>
+          <div class="ref-entry">Institute, Gabriel Dumont. "Canada, Canadian Pacific Railway, 1885." <i>The Virtual Museum of Metis History and Culture</i>, Gabriel Dumont Institute, 15 Sept. 2009, <a href="https://www.metismuseum.ca/resource.php/01819" target="_blank" rel="noopener noreferrer">www.metismuseum.ca/resource.php/01819</a>.</div>
+          <div class="ref-entry">Morningstar, Brian. "A Locomotive Called Toronto." <i>Toronto Railway Museum</i>, Toronto Railway Historical Association, 8 Apr. 2021, <a href="https://torontorailwaymuseum.com/locomotive-called-toronto/" target="_blank" rel="noopener noreferrer">torontorailwaymuseum.com/locomotive-called-toronto/</a>.</div>
         </div>
         <div class="ref-category">
           <h3>3. The Hydroelectric Generator Turbine</h3>
-          <div class="ref-entry">Generation, Ontario Power. “Hydroelectric Power.” Ontario Power Generation, 2026, <a href="https://www.opg.com/power-generation/our-power/hydro/" target="_blank" rel="noopener noreferrer">www.opg.com/power-generation/our-power/hydro/</a>.</div>
-          <div class="ref-entry">Parks, Niagara. “Toronto Power Generating Station.” Niagara Parks, Government of Ontario, 2026, <a href="https://www.niagaraparks.com/torontopower" target="_blank" rel="noopener noreferrer">www.niagaraparks.com/torontopower</a>.</div>
+          <div class="ref-entry">Generation, Ontario Power. "Hydroelectric Power." <i>Ontario Power Generation</i>, 2026, <a href="https://www.opg.com/power-generation/our-power/hydro/" target="_blank" rel="noopener noreferrer">www.opg.com/power-generation/our-power/hydro/</a>.</div>
+          <div class="ref-entry">Parks, Niagara. "Toronto Power Generating Station." <i>Niagara Parks</i>, Government of Ontario, 2026, <a href="https://www.niagaraparks.com/torontopower" target="_blank" rel="noopener noreferrer">www.niagaraparks.com/torontopower</a>.</div>
         </div>
         <div class="ref-category">
           <h3>4. The Canadarm (SRMS)</h3>
-          <div class="ref-entry">Agency, Canadian Space. “Canadarm.” Canada.Ca, Government of Canada, 23 Jan. 2024, <a href="https://www.asc-csa.gc.ca/eng/canadarm" target="_blank" rel="noopener noreferrer">www.asc-csa.gc.ca/eng/canadarm</a>.</div>
-          <div class="ref-entry">Agency, Canadian Space. “Canadian Space Agency (CSA) - Space Science & Space Technology.” Canada.Ca, Government of Canada, 23 Apr. 2026, <a href="https://www.asc-csa.gc.ca/eng/" target="_blank" rel="noopener noreferrer">www.asc-csa.gc.ca/eng/</a>.</div>
+          <div class="ref-entry">Agency, Canadian Space. "Canadarm." <i>Canada.ca</i>, Government of Canada, 23 Jan. 2024, <a href="https://www.asc-csa.gc.ca/eng/canadarm" target="_blank" rel="noopener noreferrer">www.asc-csa.gc.ca/eng/canadarm</a>.</div>
+          <div class="ref-entry">Agency, Canadian Space. "Canadian Space Agency (CSA): Space Science &amp; Space Technology." <i>Canada.ca</i>, Government of Canada, 23 Apr. 2026, <a href="https://www.asc-csa.gc.ca/eng/" target="_blank" rel="noopener noreferrer">www.asc-csa.gc.ca/eng/</a>.</div>
         </div>
-        <div class="ref-category" style="grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        <div class="ref-category wide-ref" style="grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:40px">
           <div>
             <h3>5. The BlackBerry Smartphone (RIM 6210)</h3>
-            <div class="ref-entry">Limited, BlackBerry. “BlackBerry: Two Divisions Focused on Security, Trust, and Innovation.” BlackBerry, 2026, <a href="https://www.blackberry.com/en" target="_blank" rel="noopener noreferrer">www.blackberry.com/en</a>.</div>
-            <div class="ref-entry">McNish, Jacquie, and Sean Silcoff. “Losing The Signal.” HarperCollins Canada, 1 Oct. 2025, <a href="https://www.harpercollins.ca/9781443436182/losing-the-signal/" target="_blank" rel="noopener noreferrer">www.harpercollins.ca/9781443436182/losing-the-signal/</a>.</div>
+            <div class="ref-entry">Limited, BlackBerry. "BlackBerry: Two Divisions Focused on Security, Trust, and Innovation." <i>BlackBerry</i>, 2026, <a href="https://www.blackberry.com/en" target="_blank" rel="noopener noreferrer">www.blackberry.com/en</a>.</div>
+            <div class="ref-entry">McNish, Jacquie, and Sean Silcoff. "Losing the Signal." <i>HarperCollins Canada</i>, 1 Oct. 2025, <a href="https://www.harpercollins.ca/9781443436182/losing-the-signal/" target="_blank" rel="noopener noreferrer">www.harpercollins.ca/9781443436182/losing-the-signal/</a>.</div>
           </div>
-          <div style="display: flex; align-items: flex-end; justify-content: flex-end; padding-bottom: 12px;">
-            <span style="font-size: 0.75rem; color: #666; font-style: italic;">All citations in MLA 9 format.</span>
+          <div style="display:flex;align-items:flex-end;justify-content:flex-end;padding-bottom:10px">
+            <span style="font-size:0.75rem;color:#9a958c;font-style:italic">All citations in MLA 9 format. Additional archival photos: Wikimedia Commons.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SLIDE 16: RESTART SCREEN ============ -->
-  <section class="slide" id="slide-15" style="text-align:center">
-    <div style="width:100%;max-width:800px;margin:0 auto">
-      <div class="maple-icon anim-1" style="display:inline-flex;justify-content:center;align-items:center;margin-bottom:25px">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2L22 12L12 22L2 12L12 2Z" fill="#c9a84c" opacity="0.8"/>
-        </svg>
-      </div>
-      <h2 class="anim-1" style="margin-bottom:15px">You have reached the end of the presentation</h2>
-      <p class="body-text anim-2" style="color:#aaa;max-width:550px;margin:0 auto 30px">
-        Select an option below to restart the exhibition journey or return to the references page.
+  <!-- ============ SLIDE 17: RESTART SCREEN ============ -->
+  <section class="slide" id="slide-16" style="text-align:center">
+    <div style="width:100%;max-width:760px;margin:0 auto">
+      <div class="gold-line anim-1"></div>
+      <h2 class="anim-1" style="margin:18px 0 14px">You have reached the end of the presentation</h2>
+      <p class="body-text anim-2" style="color:#b0aca4;max-width:540px;margin:0 auto">
+        Select an option below to restart the exhibition or return to the Works Cited page.
       </p>
       <div class="restart-container anim-3">
-        <button class="restart-btn" onclick="goTo(0)">Restart Exhibition</button>
-        <button class="stay-btn" onclick="goTo(15)">Return to Works Cited</button>
+        <button type="button" class="restart-btn" onclick="goTo(0)">Restart Exhibition</button>
+        <button type="button" class="stay-btn" onclick="goTo(15)">Return to Works Cited</button>
       </div>
     </div>
   </section>
 
   <!-- TIME-TRAVEL GRANDFATHER CLOCK OVERLAY -->
-  <div class="time-clock-overlay" id="timeClockOverlay">
+  <div class="time-clock-overlay" id="timeClockOverlay" aria-hidden="true">
     <div class="clock-face">
       <div class="clock-center"></div>
       <div class="clock-hand hour"></div>
@@ -662,19 +623,18 @@
   </div>
 
   <!-- NAV -->
-  <nav class="slide-nav" id="slideNav" style="transition: opacity 0.3s ease"></nav>
-  <div class="slide-counter" id="slideCounter" style="transition: opacity 0.3s ease">01 / 17</div>
-  <div class="key-hint" style="transition: opacity 0.3s ease">← → or Space to navigate</div>
+  <nav class="slide-nav" id="slideNav" aria-label="Slide navigation" style="transition:opacity 0.3s ease"></nav>
+  <div class="slide-counter" id="slideCounter" style="transition:opacity 0.3s ease">01 / 17</div>
+  <div class="key-hint" style="transition:opacity 0.3s ease">&larr; &rarr; or Space to navigate &middot; F for fullscreen</div>
 
   <script>
     const TOTAL = 17, slides = document.querySelectorAll('.slide');
     let cur = 0, animating = false;
 
-    // Slide labels for nav tooltips
     const labels = [
-      'Title', 'Introduction', 'Overview', 'Canoe Gallery', 'Canoe Didactic', 
-      'Locomotive Gallery', 'Locomotive Didactic', 'Hydro Gallery', 'Hydro Didactic', 
-      'Canadarm Gallery', 'Canadarm Didactic', 'BlackBerry Gallery', 'BlackBerry Didactic', 
+      'Title', 'Introduction', 'Overview', 'Canoe Gallery', 'Canoe Didactic',
+      'Locomotive Gallery', 'Locomotive Didactic', 'Hydro Gallery', 'Hydro Didactic',
+      'Canadarm Gallery', 'Canadarm Didactic', 'BlackBerry Gallery', 'BlackBerry Didactic',
       'Summary', 'Thank You', 'References', 'Restart'
     ];
     const groups = [0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
@@ -704,9 +664,11 @@
         nav.appendChild(sep);
       }
       lastGroup = groups[i];
-      const dot = document.createElement('div');
+      const dot = document.createElement('button');
+      dot.type = 'button';
       dot.className = 'nav-dot' + (i % 2 === 1 && i > 2 && i < 13 ? ' image-dot' : i % 2 === 0 && i > 2 && i < 13 ? ' panel-dot' : '');
       if (i === 0) dot.classList.add('active');
+      dot.setAttribute('aria-label', 'Go to ' + labels[i]);
       dot.innerHTML = '<span class="nav-label">' + labels[i] + '</span>';
       dot.addEventListener('click', () => goTo(i));
       dot.dataset.index = i;
@@ -715,10 +677,9 @@
 
     function updateUIElements(n) {
       const isRestart = (n === 16);
-      const nav = document.getElementById('slideNav');
       const counter = document.getElementById('slideCounter');
       const hint = document.querySelector('.key-hint');
-      
+
       if (isRestart) {
         nav.style.opacity = '0';
         nav.style.pointerEvents = 'none';
@@ -732,6 +693,28 @@
       }
     }
 
+    function applySlideChange(n) {
+      const prev = slides[cur];
+      prev.classList.remove('active');
+      prev.classList.remove('show-fact');
+
+      if (n === cur - 1 && slides[n].classList.contains('image-slide')) {
+        slides[n].classList.add('show-fact');
+      } else {
+        slides[n].classList.remove('show-fact');
+      }
+
+      cur = n;
+      slides[cur].classList.add('active');
+
+      nav.querySelectorAll('.nav-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === cur);
+      });
+
+      document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + TOTAL;
+      updateUIElements(cur);
+    }
+
     function goTo(n) {
       if (n === cur || animating || n < 0 || n >= TOTAL) return;
       animating = true;
@@ -743,66 +726,23 @@
         const destLabel = document.getElementById('timeDestination');
         destLabel.textContent = yearTexts[n];
 
-        // Reset overlay animations by triggering a reflow
         overlay.classList.remove('active');
         void overlay.offsetWidth;
         overlay.classList.add('active');
 
-        // Swap slides halfway through the time clock transition
         setTimeout(() => {
-          const prev = slides[cur];
-          prev.classList.remove('active');
-          prev.classList.remove('show-fact'); // Ensure fun-fact class is reset
-          
-          if (n === cur - 1 && slides[n].classList.contains('image-slide')) {
-            slides[n].classList.add('show-fact');
-          } else {
-            slides[n].classList.remove('show-fact');
-          }
-
-          cur = n;
-          slides[cur].classList.add('active');
-
-          // Update dots
-          nav.querySelectorAll('.nav-dot').forEach((d, i) => {
-            d.classList.toggle('active', i === cur);
-          });
-
-          document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + TOTAL;
-          updateUIElements(cur);
+          applySlideChange(n);
         }, 350);
 
-        // Finish transition
         setTimeout(() => {
           overlay.classList.remove('active');
           animating = false;
         }, 700);
       } else {
-        // Just fade between slides of the same era/group
-        const prev = slides[cur];
-        prev.classList.remove('active');
-        prev.classList.remove('show-fact'); // Ensure fun-fact class is reset
-        
-        if (n === cur - 1 && slides[n].classList.contains('image-slide')) {
-          slides[n].classList.add('show-fact');
-        } else {
-          slides[n].classList.remove('show-fact');
-        }
-
-        cur = n;
-        slides[cur].classList.add('active');
-
-        // Update dots
-        nav.querySelectorAll('.nav-dot').forEach((d, i) => {
-          d.classList.toggle('active', i === cur);
-        });
-
-        document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + TOTAL;
-        updateUIElements(cur);
-
+        applySlideChange(n);
         setTimeout(() => {
           animating = false;
-        }, 400); // Allow slide fade-in to complete
+        }, 400);
       }
     }
 
@@ -828,73 +768,121 @@
       goTo(cur - 1);
     }
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { 
-        e.preventDefault(); 
-        handleNext(); 
+    // Fullscreen Toggle Logic
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const fsEnterIcon = document.getElementById('fsEnterIcon');
+    const fsExitIcon = document.getElementById('fsExitIcon');
+
+    function syncFullscreenState() {
+      const isFs = Boolean(document.fullscreenElement);
+      fullscreenBtn.setAttribute('aria-pressed', String(isFs));
+      fullscreenBtn.setAttribute('aria-label', isFs ? 'Exit fullscreen mode' : 'Enter fullscreen mode');
+      fsEnterIcon.hidden = isFs;
+      fsExitIcon.hidden = !isFs;
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenEnabled) return;
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else {
+        document.documentElement.requestFullscreen().catch(() => {});
       }
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { 
-        e.preventDefault(); 
-        handlePrev(); 
-      }
-    });
+    }
+
+    if (!document.fullscreenEnabled) {
+      fullscreenBtn.hidden = true;
+    } else {
+      fullscreenBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFullscreen();
+      });
+      document.addEventListener('fullscreenchange', syncFullscreenState);
+    }
 
     // Hamburger Menu & Navigation Overlay Logic
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const navOverlay = document.getElementById('nav-overlay');
-    
+
+    function setMenuOpen(open) {
+      navOverlay.classList.toggle('open', open);
+      hamburgerBtn.classList.toggle('active', open);
+      hamburgerBtn.setAttribute('aria-expanded', String(open));
+      navOverlay.setAttribute('aria-hidden', String(!open));
+    }
+
     hamburgerBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isOpen = navOverlay.classList.contains('open');
-      if (isOpen) {
-        navOverlay.classList.remove('open');
-        hamburgerBtn.classList.remove('active');
-      } else {
-        navOverlay.classList.add('open');
-        hamburgerBtn.classList.add('active');
-      }
+      setMenuOpen(!navOverlay.classList.contains('open'));
     });
-    
-    // Close overlay when clicking a navigation link
+
     document.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         const slideIndex = parseInt(link.dataset.slide, 10);
         goTo(slideIndex);
-        navOverlay.classList.remove('open');
-        hamburgerBtn.classList.remove('active');
+        setMenuOpen(false);
       });
     });
-    
-    // Close overlay if clicking outside the menu container
+
     navOverlay.addEventListener('click', (e) => {
       if (e.target === navOverlay) {
-        navOverlay.classList.remove('open');
-        hamburgerBtn.classList.remove('active');
+        setMenuOpen(false);
       }
     });
 
-    // Touch swipe support (supporting both horizontal and vertical directions)
+    // Keyboard Navigation
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (navOverlay.classList.contains('open')) {
+          setMenuOpen(false);
+          return;
+        }
+        const activeSlide = slides[cur];
+        if (activeSlide.classList.contains('show-fact')) {
+          activeSlide.classList.remove('show-fact');
+        }
+        return;
+      }
+
+      if (navOverlay.classList.contains('open')) return;
+
+      const tag = e.target && e.target.tagName;
+      const onInteractive = tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if ((e.key === 'f' || e.key === 'F') && !onInteractive && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        toggleFullscreen();
+        return;
+      }
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || (e.key === ' ' && !onInteractive)) {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        handlePrev();
+      }
+    });
+
+    // Touch swipe support (supporting horizontal and vertical directions)
     let touchStartX = 0;
     let touchStartY = 0;
-    
+
     document.addEventListener('touchstart', e => {
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
-    });
-    
+    }, { passive: true });
+
     document.addEventListener('touchend', e => {
-      // Ignore swipe changes if the menu overlay is open
       if (navOverlay.classList.contains('open')) return;
 
-      // Allow internal scrolling on mobile instead of page turning
       let parent = e.target;
       while (parent && parent !== document.body) {
         if (parent.scrollHeight > parent.clientHeight) {
           const style = window.getComputedStyle(parent);
           if (style.overflowY === 'auto' || style.overflowY === 'scroll') {
-            return; // Exit swipe navigation to let scroll happen
+            return;
           }
         }
         parent = parent.parentElement;
@@ -902,97 +890,70 @@
 
       const diffX = touchStartX - e.changedTouches[0].clientX;
       const diffY = touchStartY - e.changedTouches[0].clientY;
-      
-      // Determine if horizontal or vertical swipe has greater magnitude
+
       if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
-        if (diffX > 0) {
-          handleNext(); // Swipe left -> advance
-        } else {
-          handlePrev(); // Swipe right -> go back
-        }
-      } 
-      else if (Math.abs(diffY) > 50 && Math.abs(diffY) > Math.abs(diffX)) {
-        if (diffY > 0) {
-          handleNext(); // Swipe up -> advance
-        } else {
-          handlePrev(); // Swipe down -> go back
-        }
+        if (diffX > 0) handleNext();
+        else handlePrev();
+      } else if (Math.abs(diffY) > 50 && Math.abs(diffY) > Math.abs(diffX)) {
+        if (diffY > 0) handleNext();
+        else handlePrev();
       }
-    });
+    }, { passive: true });
 
     // Tap/Click anywhere to advance navigation (excluding interactive elements)
     document.addEventListener('click', e => {
-      // Ignore clicks if the menu overlay is open
       if (navOverlay.classList.contains('open')) return;
-
-      // Check if clicking links, buttons, timeline cards, dots, or the hamburger
-      const isInteractive = e.target.closest('a, button, input, textarea, select, .nav-dot, .timeline-item, .hamburger-btn, .restart-btn, .stay-btn');
+      const isInteractive = e.target.closest('a, button, input, textarea, select, .nav-dot, .timeline-item, .hamburger-btn, .fullscreen-btn, .restart-btn, .stay-btn');
       if (isInteractive) return;
-
+      const selection = window.getSelection && window.getSelection().toString();
+      if (selection) return;
       handleNext();
     });
   </script>
 
   <script>
-    // ===== DYNAMIC BACKGROUND PARTICLES =====
+    // ===== SUBTLE AMBIENT BACKGROUND PARTICLES =====
     const canvas = document.getElementById('bgCanvas');
     const ctx = canvas.getContext('2d');
-    let W, H, mouseX = 0, mouseY = 0;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, mouseX = -999, mouseY = -999;
 
-    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight }
-    window.addEventListener('resize', resize); resize();
-    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY });
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
 
-    // Floating particles
     const particles = [];
-    const PCOUNT = 60;
+    const PCOUNT = 46;
     for (let i = 0; i < PCOUNT; i++) {
       particles.push({
         x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3,
-        r: Math.random() * 2 + .5,
-        o: Math.random() * .3 + .05,
-        gold: Math.random() > .6
+        vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+        r: Math.random() * 1.8 + .5,
+        o: Math.random() * .22 + .04,
+        gold: Math.random() > .55
       });
     }
 
-    // Slow ambient orbs
     const orbs = [
-      { x: W * .2, y: H * .3, r: 180, vx: .15, vy: .1, hue: 40, sat: 60, light: 50, o: .025 },
-      { x: W * .8, y: H * .7, r: 220, vx: -.12, vy: -.08, hue: 220, sat: 40, light: 45, o: .02 },
-      { x: W * .5, y: H * .5, r: 150, vx: .08, vy: -.12, hue: 35, sat: 50, light: 55, o: .018 }
+      { x: W * .2, y: H * .3, r: 190, vx: .12, vy: .08, hue: 40, sat: 55, light: 50, o: .02 },
+      { x: W * .8, y: H * .7, r: 220, vx: -.1, vy: -.06, hue: 220, sat: 35, light: 45, o: .016 },
+      { x: W * .5, y: H * .5, r: 160, vx: .06, vy: -.1, hue: 35, sat: 45, light: 55, o: .014 }
     ];
-
-    // Subtle grid lines
-    const gridLines = [];
-    for (let i = 0; i < 8; i++) {
-      gridLines.push({
-        x: Math.random() * W, y: Math.random() * H,
-        len: Math.random() * 200 + 100,
-        angle: Math.random() * Math.PI * 2,
-        speed: (Math.random() - .5) * .002,
-        drift: (Math.random() - .5) * .2,
-        o: Math.random() * .06 + .02
-      });
-    }
 
     function drawParticles(t) {
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        // Gentle mouse repulsion
         const dx = p.x - mouseX, dy = p.y - mouseY;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 150) {
-          p.vx += dx / dist * .02;
-          p.vy += dy / dist * .02;
+        if (dist > 0 && dist < 140) {
+          p.vx += dx / dist * .018;
+          p.vy += dy / dist * .018;
         }
         p.x += p.vx; p.y += p.vy;
-        // Dampen
-        p.vx *= .999; p.vy *= .999;
-        // Wrap
+        p.vx *= .998; p.vy *= .998;
         if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
         if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
-        // Pulse opacity
         const pulse = Math.sin(t * .001 + i) * .5 + .5;
         const alpha = p.o * (.6 + pulse * .4);
         ctx.beginPath();
@@ -1000,14 +961,13 @@
         ctx.fillStyle = p.gold ? `rgba(201,168,76,${alpha})` : `rgba(180,190,210,${alpha})`;
         ctx.fill();
       }
-      // Connection lines between nearby particles
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i], b = particles[j];
           const dx = a.x - b.x, dy = a.y - b.y;
           const d = dx * dx + dy * dy;
-          if (d < 18000) {
-            const alpha = .04 * (1 - d / 18000);
+          if (d < 15000) {
+            const alpha = .028 * (1 - d / 15000);
             ctx.beginPath();
             ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
             ctx.strokeStyle = `rgba(201,168,76,${alpha})`;
@@ -1034,31 +994,11 @@
       }
     }
 
-    function drawGrid(t) {
-      for (const g of gridLines) {
-        g.angle += g.speed;
-        g.x += g.drift; g.y += g.drift * .5;
-        if (g.x < -200) g.x = W + 200; if (g.x > W + 200) g.x = -200;
-        if (g.y < -200) g.y = H + 200; if (g.y > H + 200) g.y = -200;
-        const pulse = Math.sin(t * .0008 + g.angle) * .5 + .5;
-        ctx.save();
-        ctx.translate(g.x, g.y);
-        ctx.rotate(g.angle);
-        ctx.beginPath();
-        ctx.moveTo(-g.len / 2, 0); ctx.lineTo(g.len / 2, 0);
-        ctx.strokeStyle = `rgba(201,168,76,${g.o * pulse})`;
-        ctx.lineWidth = .5;
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
     function animate(t) {
       ctx.clearRect(0, 0, W, H);
       drawOrbs(t);
-      drawGrid(t);
       drawParticles(t);
-      requestAnimationFrame(animate);
+      if (!prefersReduced) requestAnimationFrame(animate);
     }
     requestAnimationFrame(animate);
   </script>

@@ -1,0 +1,12 @@
+.DS_Store
+.agents
+.env*
+.git
+presentation
+*.pdf
+*.docx
+*.pptx
+build_ppt.py
+introductory_label.md
+README.md
+LICENSE
