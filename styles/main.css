@@ -1,0 +1,1535 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0f;
+  color: #e8e6e1;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #c9a84c;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Slide System
+   ========================================================================== */
+
+.slide {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+  transform: translateY(16px);
+  padding: 52px 72px 86px;
+  z-index: 1;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  z-index: 10;
+}
+
+.slide.exit-up {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+/* Subtle dark scrollbars */
+.intro-slide,
+.image-grid,
+.panel-slide,
+.references-grid,
+.nav-overlay {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 76, 0.35) transparent;
+}
+
+.intro-slide::-webkit-scrollbar,
+.image-grid::-webkit-scrollbar,
+.panel-slide::-webkit-scrollbar,
+.references-grid::-webkit-scrollbar,
+.nav-overlay::-webkit-scrollbar {
+  width: 6px;
+}
+
+.intro-slide::-webkit-scrollbar-track,
+.image-grid::-webkit-scrollbar-track,
+.panel-slide::-webkit-scrollbar-track,
+.references-grid::-webkit-scrollbar-track,
+.nav-overlay::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.intro-slide::-webkit-scrollbar-thumb,
+.image-grid::-webkit-scrollbar-thumb,
+.panel-slide::-webkit-scrollbar-thumb,
+.references-grid::-webkit-scrollbar-thumb,
+.nav-overlay::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.35);
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   Typography & Decorative Rules
+   ========================================================================== */
+
+h1,
+h2,
+h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  color: #c9a84c;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 500;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+  font-weight: 500;
+}
+
+h3 {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 500;
+}
+
+p,
+.body-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #e8e6e1;
+  font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+  line-height: 1.72;
+  font-weight: 300;
+}
+
+.gold {
+  color: #c9a84c;
+}
+
+.subtitle {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  color: #b8a472;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  margin-top: 14px;
+  font-weight: 400;
+}
+
+.murray-q {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  color: #c9a84c;
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  border-left: 3px solid #c9a84c;
+  padding-left: 16px;
+  margin: 8px 0;
+}
+
+.gold-line {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+  margin: 20px auto;
+}
+
+.gold-line-left {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a84c, transparent);
+  margin: 15px 0;
+}
+
+/* ==========================================================================
+   Title & Closing Slides
+   ========================================================================== */
+
+.title-slide {
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.06) 0%, transparent 70%);
+}
+
+.title-slide h1 {
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  max-width: 18ch;
+}
+
+.title-slide .year-range {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: #9a958c;
+  letter-spacing: 0.22em;
+  margin-top: 22px;
+  text-transform: uppercase;
+}
+
+.title-slide .credit {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.12rem;
+  color: #c9a84c;
+  letter-spacing: 0.06em;
+  margin-top: 28px;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Overview & Summary Timelines
+   ========================================================================== */
+
+.overview-slide {
+  text-align: left;
+}
+
+.overview-inner {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.overview-slide .timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 14px 20px;
+  border: none;
+  border-left: 2px solid rgba(201, 168, 76, 0.3);
+  transition: border-color 0.3s, background 0.3s;
+  cursor: pointer;
+  width: 100%;
+  background: none;
+  text-align: left;
+  color: inherit;
+}
+
+.timeline-item:hover {
+  border-left-color: #c9a84c;
+  background: rgba(201, 168, 76, 0.05);
+  border-radius: 0 8px 8px 0;
+}
+
+.timeline-era {
+  font-family: 'Newsreader', Georgia, serif;
+  color: #c9a84c;
+  font-size: 0.95rem;
+  min-width: 112px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.timeline-title {
+  color: #e8e6e1;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.timeline-desc {
+  color: #a8a49c;
+  font-size: 0.86rem;
+  margin-top: 4px;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   Gallery Slides & Fun-Fact Reveal
+   ========================================================================== */
+
+.image-slide {
+  padding: 40px 60px;
+}
+
+.image-slide h2 {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.image-slide .slide-era {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #9a958c;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 26px;
+  text-transform: uppercase;
+}
+
+.image-grid {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.image-grid.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.image-grid.two {
+  grid-template-columns: 1fr 1fr;
+  max-width: 900px;
+}
+
+.img-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #14141b;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(201, 168, 76, 0.16);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: opacity 0.6s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.slide.active .img-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.slide.active .img-card:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+.slide.active .img-card:nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.slide.active .img-card:nth-child(3) {
+  transition-delay: 0.28s;
+}
+
+.img-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: rgba(201, 168, 76, 0.6);
+  box-shadow: 0 18px 45px rgba(201, 168, 76, 0.18);
+}
+
+.img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+  display: block;
+}
+
+.img-card.contain-light {
+  background: #ffffff;
+}
+
+.img-card.contain-light img {
+  object-fit: contain;
+  padding: 12px 12px 54px;
+}
+
+.img-card.contain-light .caption {
+  background: rgba(10, 10, 15, 0.94);
+  padding: 10px 14px;
+}
+
+.img-card:hover img {
+  transform: scale(1.06);
+}
+
+.img-card .caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 16px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
+  font-size: 0.8rem;
+  color: #e4e0d8;
+  font-style: italic;
+  z-index: 2;
+  line-height: 1.4;
+}
+
+.fun-fact-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -30%) scale(0.9);
+  width: 90%;
+  max-width: 490px;
+  background: rgba(10, 10, 15, 0.96);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid #c9a84c;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(201, 168, 76, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  z-index: 20;
+}
+
+.image-slide.show-fact .fun-fact-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.fun-fact-card h4 {
+  font-family: 'Newsreader', Georgia, serif;
+  color: #c9a84c;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.fun-fact-card .fact-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #e8e6e1;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.fun-fact-card .continue-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: rgba(201, 168, 76, 0.65);
+  letter-spacing: 0.06em;
+  margin-top: 18px;
+  text-transform: uppercase;
+}
+
+.fun-fact-card .divider {
+  width: 40px;
+  height: 1px;
+  background: #c9a84c;
+  margin: 0 auto 15px;
+}
+
+.image-slide.show-fact .image-grid.three .img-card:nth-child(1) {
+  transform: translateX(-160px) scale(0.9) rotate(-3deg);
+  opacity: 0.35;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.image-slide.show-fact .image-grid.three .img-card:nth-child(2) {
+  transform: translateY(80px) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.image-slide.show-fact .image-grid.three .img-card:nth-child(3) {
+  transform: translateX(160px) scale(0.9) rotate(3deg);
+  opacity: 0.35;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.image-slide.show-fact .image-grid.two .img-card:nth-child(1) {
+  transform: translateX(-200px) scale(0.9) rotate(-3deg);
+  opacity: 0.35;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.image-slide.show-fact .image-grid.two .img-card:nth-child(2) {
+  transform: translateX(200px) scale(0.9) rotate(3deg);
+  opacity: 0.35;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+/* ==========================================================================
+   Works Cited (MLA 9)
+   ========================================================================== */
+
+.references-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 36px;
+  margin-top: 18px;
+}
+
+.ref-category {
+  margin-bottom: 6px;
+}
+
+.ref-category h3 {
+  font-size: 0.96rem;
+  color: #c9a84c;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+  padding-bottom: 3px;
+  letter-spacing: 0.01em;
+}
+
+.ref-entry {
+  font-size: 0.75rem;
+  color: #e8e6e1;
+  margin-bottom: 7px;
+  line-height: 1.58;
+  font-weight: 300;
+  padding-left: 0.4in;
+  text-indent: -0.4in;
+}
+
+.ref-entry i {
+  font-style: italic;
+  color: #c9a84c;
+}
+
+.ref-entry a {
+  color: #c9a84c;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(201, 168, 76, 0.45);
+  transition: all 0.25s ease;
+  overflow-wrap: anywhere;
+}
+
+.ref-entry a:hover {
+  color: #fff;
+  border-bottom-style: solid;
+  border-bottom-color: #c9a84c;
+}
+
+/* ==========================================================================
+   Didactic Panel Slides
+   ========================================================================== */
+
+.panel-slide {
+  display: flex;
+  gap: 44px;
+  align-items: center;
+  padding: 8px 0;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.panel-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-image {
+  width: 330px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  aspect-ratio: 4 / 3;
+  background: #14141b;
+}
+
+.panel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.panel-header {
+  margin-bottom: 10px;
+}
+
+.panel-header h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+}
+
+.panel-header .era-badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c9a84c;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+  margin: 10px 0;
+}
+
+.info-item {
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.info-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #c9a84c;
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 0.88rem;
+  color: #eee;
+  line-height: 1.45;
+  font-weight: 300;
+}
+
+.significance {
+  margin-top: 12px;
+  padding: 12px 18px;
+  background: rgba(201, 168, 76, 0.06);
+  border-left: 3px solid #c9a84c;
+  border-radius: 0 8px 8px 0;
+}
+
+.significance h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.significance p {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #ddd;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   Bottom Navigation Bar
+   ========================================================================== */
+
+.slide-nav {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  background: rgba(15, 15, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: 30px;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.35s;
+  position: relative;
+  border: none;
+  padding: 0;
+}
+
+.nav-dot:hover {
+  background: rgba(201, 168, 76, 0.45);
+  transform: scale(1.3);
+}
+
+.nav-dot.active {
+  background: #c9a84c;
+  box-shadow: 0 0 10px rgba(201, 168, 76, 0.5);
+  transform: scale(1.2);
+}
+
+.nav-dot.image-dot {
+  border-radius: 3px;
+  width: 8px;
+  height: 8px;
+}
+
+.nav-dot.panel-dot {
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+
+.nav-separator {
+  width: 1px;
+  height: 16px;
+  background: rgba(201, 168, 76, 0.2);
+  margin: 0 4px;
+}
+
+.nav-label {
+  position: absolute;
+  bottom: 145%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  color: #c9a84c;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  background: rgba(10, 10, 15, 0.94);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.nav-dot:hover .nav-label,
+.nav-dot:focus-visible .nav-label {
+  opacity: 1;
+}
+
+.slide-counter {
+  position: fixed;
+  bottom: 29px;
+  right: 40px;
+  z-index: 100;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: rgba(201, 168, 76, 0.7);
+  letter-spacing: 0.1em;
+}
+
+.key-hint {
+  position: fixed;
+  bottom: 30px;
+  left: 40px;
+  z-index: 100;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Slide Entrance & Ambient Background
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide.active .anim-1 {
+  animation: fadeInUp 0.45s ease 0.08s both;
+}
+
+.slide.active .anim-2 {
+  animation: fadeInUp 0.45s ease 0.16s both;
+}
+
+.slide.active .anim-3 {
+  animation: fadeInUp 0.45s ease 0.24s both;
+}
+
+.slide.active .anim-4 {
+  animation: fadeInUp 0.45s ease 0.32s both;
+}
+
+.slide.active .anim-left {
+  animation: fadeInLeft 0.45s ease 0.14s both;
+}
+
+.slide.active .panel-image {
+  animation: fadeInLeft 0.45s ease 0.2s both;
+}
+
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow.gold {
+  background: #c9a84c;
+  top: -100px;
+  right: -100px;
+}
+
+.bg-glow.blue {
+  background: #4a6fa5;
+  bottom: -100px;
+  left: -100px;
+}
+
+/* ==========================================================================
+   Grandfather Clock Era Transition
+   ========================================================================== */
+
+.time-clock-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.96);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.time-clock-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.clock-face {
+  width: 170px;
+  height: 170px;
+  border: 2px solid rgba(201, 168, 76, 0.75);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 35px rgba(201, 168, 76, 0.15);
+  margin-bottom: 25px;
+}
+
+.clock-center {
+  width: 8px;
+  height: 8px;
+  background: #c9a84c;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.clock-hand {
+  background: #c9a84c;
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 4px;
+}
+
+.clock-hand.hour {
+  width: 4px;
+  height: 42px;
+  transform: translateX(-50%) rotate(0deg);
+  z-index: 1;
+}
+
+.clock-hand.minute {
+  width: 2px;
+  height: 62px;
+  transform: translateX(-50%) rotate(0deg);
+  z-index: 2;
+}
+
+.clock-pendulum-container {
+  height: 100px;
+  width: 100px;
+  position: relative;
+  overflow: visible;
+  margin-bottom: 15px;
+}
+
+.pendulum-rod {
+  width: 2px;
+  height: 70px;
+  background: rgba(201, 168, 76, 0.5);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: top center;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.pendulum-bob {
+  width: 18px;
+  height: 18px;
+  background: #c9a84c;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.6);
+}
+
+.time-destination {
+  font-family: 'Newsreader', Georgia, serif;
+  color: #c9a84c;
+  font-size: 1.8rem;
+  letter-spacing: 0.14em;
+  margin-top: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  font-weight: 500;
+}
+
+.time-clock-overlay.active .clock-hand.hour {
+  animation: clockSpin 0.7s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.time-clock-overlay.active .clock-hand.minute {
+  animation: clockSpinFast 0.7s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.time-clock-overlay.active .pendulum-rod {
+  animation: pendulumSwing 0.7s ease-in-out infinite alternate;
+}
+
+.time-clock-overlay.active .time-destination {
+  animation: destinationFadeIn 0.35s ease 0.15s both;
+}
+
+@keyframes clockSpin {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(720deg);
+  }
+}
+
+@keyframes clockSpinFast {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(2160deg);
+  }
+}
+
+@keyframes pendulumSwing {
+  from {
+    transform: translateX(-50%) rotate(-18deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(18deg);
+  }
+}
+
+@keyframes destinationFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Restart Slide Buttons
+   ========================================================================== */
+
+.restart-container {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.restart-btn,
+.stay-btn {
+  font-family: 'Newsreader', Georgia, serif;
+  background: transparent;
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  color: #c9a84c;
+  padding: 12px 28px;
+  font-size: 0.98rem;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.04em;
+}
+
+.restart-btn:hover,
+.stay-btn:hover {
+  background: #c9a84c;
+  color: #0a0a0f;
+  border-color: #c9a84c;
+  box-shadow: 0 0 15px rgba(201, 168, 76, 0.3);
+}
+
+/* ==========================================================================
+   Curatorial Statement Slide
+   ========================================================================== */
+
+.intro-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-container {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 56px;
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.intro-left h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  color: #e8e6e1;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.curator-card {
+  background: rgba(201, 168, 76, 0.04);
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.curator-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  color: #c9a84c;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+  padding-bottom: 10px;
+  font-weight: 500;
+}
+
+.curator-field {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #ddd;
+  margin-bottom: 15px;
+  font-weight: 300;
+}
+
+.curator-field:last-child {
+  margin-bottom: 0;
+}
+
+.curator-field strong {
+  font-family: 'IBM Plex Mono', monospace;
+  color: #c9a84c;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   Fullscreen & Hamburger Controls
+   ========================================================================== */
+
+.fullscreen-btn,
+.hamburger-btn {
+  position: fixed;
+  top: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.75);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10000;
+  color: #c9a84c;
+  transition: border-color 0.3s, background 0.3s, transform 0.2s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.hamburger-btn {
+  right: 20px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fullscreen-btn {
+  right: 78px;
+}
+
+.fullscreen-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.fullscreen-btn:hover,
+.hamburger-btn:hover {
+  border-color: rgba(201, 168, 76, 0.7);
+  background: rgba(15, 15, 15, 0.88);
+}
+
+.fullscreen-btn:active,
+.hamburger-btn:active {
+  transform: scale(0.95);
+}
+
+.hamburger-line {
+  width: 20px;
+  height: 2px;
+  background: #c9a84c;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.96);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  padding: 60px 20px 40px;
+}
+
+.nav-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 90%;
+  width: 420px;
+  text-align: center;
+}
+
+.nav-menu-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.35rem;
+  color: #c9a84c;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+  padding-bottom: 8px;
+  width: 100%;
+}
+
+.nav-link {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.12rem;
+  color: #e8e6e1;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  padding: 8px 12px;
+  width: 100%;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  color: #c9a84c;
+  background: rgba(201, 168, 76, 0.06);
+  border-color: rgba(201, 168, 76, 0.22);
+}
+
+.nav-link-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.74rem;
+  color: #9a958c;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .slide {
+    padding: 50px 32px;
+  }
+
+  .panel-slide {
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 0;
+  }
+
+  .panel-image {
+    width: 100%;
+    max-width: 440px;
+    max-height: 240px;
+  }
+
+  .image-grid.three {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro-container {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .image-slide.show-fact .image-grid.three .img-card:nth-child(1) {
+    transform: translateX(-40px) scale(0.85) rotate(-2deg);
+    opacity: 0.25;
+  }
+
+  .image-slide.show-fact .image-grid.three .img-card:nth-child(3) {
+    transform: translateX(40px) scale(0.85) rotate(2deg);
+    opacity: 0.25;
+  }
+
+  .image-slide.show-fact .image-grid.two .img-card:nth-child(1) {
+    transform: translateX(-60px) scale(0.85) rotate(-2deg);
+    opacity: 0.25;
+  }
+
+  .image-slide.show-fact .image-grid.two .img-card:nth-child(2) {
+    transform: translateX(60px) scale(0.85) rotate(2deg);
+    opacity: 0.25;
+  }
+
+  .fun-fact-card {
+    padding: 22px;
+    max-width: 94%;
+  }
+
+  .fun-fact-card .fact-text {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 768px) {
+  .fullscreen-btn,
+  .hamburger-btn {
+    top: 14px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .hamburger-btn {
+    right: 14px;
+  }
+
+  .fullscreen-btn {
+    right: 64px;
+  }
+
+  .slide {
+    padding: 66px 16px 46px;
+    height: 100dvh;
+    justify-content: center;
+  }
+
+  .slide h2 {
+    font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+    margin-bottom: 6px;
+  }
+
+  .slide-era {
+    font-size: 0.68rem !important;
+    margin-bottom: 14px !important;
+  }
+
+  .intro-slide {
+    overflow-y: auto;
+    display: block;
+    padding: 72px 18px 72px;
+  }
+
+  .intro-container {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 24px;
+  }
+
+  .nav-overlay {
+    justify-content: flex-start;
+    padding: 76px 16px 36px;
+  }
+
+  .nav-menu {
+    gap: 4px;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .nav-menu-title {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+  }
+
+  .nav-link {
+    font-size: 0.98rem;
+    padding: 6px 10px;
+  }
+
+  .nav-link-sub {
+    font-size: 0.68rem;
+    margin-top: 1px;
+  }
+
+  .timeline {
+    gap: 10px !important;
+    margin-top: 16px !important;
+  }
+
+  .timeline-item {
+    padding: 10px 14px;
+    gap: 12px;
+  }
+
+  .timeline-era {
+    font-size: 0.85rem;
+    min-width: 78px;
+  }
+
+  .timeline-title {
+    font-size: 0.9rem;
+  }
+
+  .timeline-desc {
+    display: none;
+  }
+
+  .image-grid,
+  .image-grid.three,
+  .image-grid.two {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-height: 68vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .image-grid .img-card {
+    aspect-ratio: auto;
+    height: 165px;
+  }
+
+  .image-grid .caption {
+    font-size: 0.72rem;
+    padding: 8px 10px;
+  }
+
+  .panel-slide {
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 12px 4px 24px;
+    align-items: stretch;
+  }
+
+  .panel-image {
+    max-height: 200px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .info-item {
+    padding: 6px 0;
+  }
+
+  .info-value {
+    font-size: 0.86rem;
+  }
+
+  .significance p {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .fun-fact-card {
+    position: fixed;
+    padding: 20px;
+    max-width: calc(100vw - 32px);
+  }
+
+  .fun-fact-card .fact-text {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .references-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-height: 68vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .ref-category.wide-ref {
+    display: block !important;
+  }
+
+  .ref-category h3 {
+    font-size: 0.9rem;
+  }
+
+  .ref-entry {
+    font-size: 0.72rem;
+    line-height: 1.65;
+    padding-left: 0.28in;
+    text-indent: -0.28in;
+  }
+
+  .slide-nav {
+    display: none;
+  }
+
+  .slide-counter {
+    font-size: 0.72rem;
+    bottom: 14px;
+    right: 16px;
+    background: rgba(10, 10, 15, 0.88);
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid rgba(201, 168, 76, 0.22);
+  }
+
+  .key-hint {
+    display: none;
+  }
+
+  .restart-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .restart-btn,
+  .stay-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-grid .img-card {
+    height: 145px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.15s !important;
+  }
+}

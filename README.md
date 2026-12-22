@@ -1,12 +1,12 @@
 # 400 Years of Canadian Technology
 
-An interactive digital exhibition tracing Canadian history through five technological objects across four centuries, using the historical thinking framework of Continuity and Change. Built as a zero-dependency static HTML/CSS/JS site for an Interdisciplinary Studies project by Aayan Sikri.
+I built this interactive slideshow for my Interdisciplinary Studies project to look at Canadian history through five objects across four centuries, using the historical thinking lens of Continuity and Change. I kept the stack as plain HTML, CSS, and JavaScript with no build step so it loads quickly and is easy to present in any browser.
 
-## Live Site
+**Live Site:** https://artifacts-project.vercel.app
 
-Hosted on Vercel: https://artifacts-project.vercel.app
+## What Is Included
 
-## Artifacts Covered
+The exhibition pairs a photo gallery (with a quick hidden note) and an artifact record for each object, connecting each one to Murray Sinclair's four guiding questions about identity:
 
 1. **Birchbark Canoe (1600s-1700s):** First Peoples and Nouvelle-France ("Where do I come from?")
 2. **Steam Locomotive, "Toronto" Engine (1853):** British North America ("Where am I going?")
@@ -14,32 +14,47 @@ Hosted on Vercel: https://artifacts-project.vercel.app
 4. **Canadarm / SRMS (1981):** Achievements and Challenges ("Who am I?")
 5. **BlackBerry Smartphone, RIM 6210 (2003):** Defining Contemporary Canada ("Who am I?")
 
-## Features and Controls
+## Features & Controls
 
-- **Keyboard Navigation:** Left/Right arrows, Up/Down arrows, or `Space` to step through slides. Press `F` to toggle fullscreen, and `Escape` to close the navigation overlay or dismiss an open fact card.
-- **Fullscreen Toggle:** Circular button in the top-right corner next to the menu button for presenting directly in the browser.
-- **Mobile & Touch Support:** Full-screen navigation menu overlay, horizontal/vertical swipe gestures, tap-anywhere to advance, and scrollable panels for smaller screens.
-- **Interactive Gallery Reveals:** Clicking or advancing on a gallery slide splits the photo cards apart to show a short historical note.
-- **Era Transitions:** Grandfather clock overlay animates when crossing between historical eras.
-- **Bottom Navigation Bar:** Grouped dot indicators with hover tooltips for jumping directly to any slide.
-- **Works Cited:** MLA 9 references with hanging indents and outbound source links.
+- **Keyboard:** Use the arrow keys or `Space` to move through slides, press `F` for fullscreen, and press `Escape` to close the menu or dismiss a "Did You Know?" note.
+- **Fullscreen Button:** A circular toggle in the top-right corner sits next to the menu button so you can go fullscreen straight from the page.
+- **Gallery Reveals:** Advancing on a gallery slide splits the photos apart and shows a short "Did You Know?" card before moving to the object record.
+- **Era Transitions:** Moving between different historical eras plays a short grandfather clock transition.
+- **Mobile & Touch:** On smaller screens, you can open the navigation overlay, swipe horizontally or vertically, tap to advance, and scroll inside text-heavy slides.
+- **Works Cited:** All sources are formatted in MLA 9 with hanging indents and working outbound links.
 
 ## Project Structure
 
 ```text
-.
-├── index.html      # 17-slide exhibition markup, navigation logic, and ambient canvas
-├── styles.css      # Dark-and-gold theme, responsive rules, and transition animations
-├── images/         # Local exhibition artwork and artifact photos
-├── LICENSE         # MIT License
-├── README.md
+Artifacts-Project/
+├── index.html                           # 17-slide exhibition markup
+├── styles/
+│   └── main.css                         # Dark-and-gold theme, animations, and responsive rules
+├── scripts/
+│   ├── navigation.js                    # Slide state, controls, swipe gestures, and clock transitions
+│   └── background.js                    # Subtle ambient canvas particles
+├── assets/
+│   ├── favicon.svg                      # Site icon
+│   └── images/
+│       ├── birchbark-canoe.png
+│       ├── canoe-stitching-detail.png
+│       ├── canoe-waterway.png
+│       ├── locomotive-wheel-detail.png
+│       ├── hydro-copper-coils.png
+│       ├── hydro-turbine.png
+│       ├── canadarm-cargo-bay.png
+│       ├── canadarm-satellite.png
+│       ├── blackberry-6210.png
+│       └── blackberry-office.png
 ├── .gitignore
-└── .vercelignore
+├── .vercelignore
+├── LICENSE
+└── README.md
 ```
 
 ## Running Locally
 
-No build step or package manager is required. Either open `index.html` directly in a browser or serve the folder locally:
+There are no packages to install and no build step to run. You can open `index.html` directly, or start a quick local server if you want clean relative paths:
 
 ```bash
 python3 -m http.server 8000
@@ -49,7 +64,9 @@ Then visit `http://localhost:8000`.
 
 ## Deployment
 
-This site is deployed as a static project on Vercel (`https://artifacts-project.vercel.app`). To redeploy manually from the repository root with the Vercel CLI:
+I host the site as a static project on Vercel at https://artifacts-project.vercel.app. A few historical photos still load from external archive links (like Wikimedia Commons and museum pages) so the repo stays lightweight, though that means those images depend on the original hosts staying online.
+
+To redeploy manually from the root directory using the Vercel CLI:
 
 ```bash
 vercel deploy --prod
@@ -57,4 +74,4 @@ vercel deploy --prod
 
 ## License
 
-Released under the [MIT License](LICENSE).
+This project is released under the [MIT License](LICENSE).

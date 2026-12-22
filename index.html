@@ -5,7 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>400 Years of Canadian Technology</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="An interactive digital exhibition exploring 400 years of Canadian history through five technological objects.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 
 <body>
@@ -108,35 +110,35 @@
       <h2 class="anim-1">Exhibition Overview</h2>
       <p class="body-text anim-2" style="max-width:700px;margin:10px 0 22px;color:#b0aca4">This exhibition traces Canada's identity through five defining technologies, with each answering one of Murray Sinclair's guiding questions about national identity.</p>
       <div class="timeline anim-3">
-        <button type="button" class="timeline-item" onclick="goTo(3)">
+        <button type="button" class="timeline-item" data-goto="3">
           <span class="timeline-era">1600s-1700s</span>
           <div>
             <div class="timeline-title">The Birchbark Canoe</div>
             <div class="timeline-desc">"Where do I come from?" (First Peoples and Nouvelle-France)</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(5)">
+        <button type="button" class="timeline-item" data-goto="5">
           <span class="timeline-era">1853</span>
           <div>
             <div class="timeline-title">The Steam Locomotive <span style="color:#c9a84c">("Toronto" Engine)</span></div>
             <div class="timeline-desc">"Where am I going?" (British North America)</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(7)">
+        <button type="button" class="timeline-item" data-goto="7">
           <span class="timeline-era">1906</span>
           <div>
             <div class="timeline-title">The Hydroelectric Generator Turbine</div>
             <div class="timeline-desc">"Why am I here?" (Becoming a Sovereign Nation)</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(9)">
+        <button type="button" class="timeline-item" data-goto="9">
           <span class="timeline-era">1981</span>
           <div>
             <div class="timeline-title">The Canadarm <span style="color:#c9a84c">(SRMS)</span></div>
             <div class="timeline-desc">"Who am I?" (Achievements and Challenges)</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(11)">
+        <button type="button" class="timeline-item" data-goto="11">
           <span class="timeline-era">2003</span>
           <div>
             <div class="timeline-title">The BlackBerry Smartphone <span style="color:#c9a84c">(RIM 6210)</span></div>
@@ -152,13 +154,13 @@
     <h2 class="anim-1">The Birchbark Canoe</h2>
     <p class="slide-era anim-2">First Peoples &amp; Nouvelle-France · 1600s-1700s</p>
     <div class="image-grid three anim-3">
-      <div class="img-card"><img src="images/birchbark_canoe_1780679665378.png" alt="Birchbark canoe museum display">
+      <div class="img-card"><img src="assets/images/birchbark-canoe.png" alt="Birchbark canoe museum display">
         <div class="caption">A museum display showing the white cedar frame and birch bark hull</div>
       </div>
-      <div class="img-card"><img src="images/canoe_detail_1780679740366.png" alt="Canoe construction detail">
+      <div class="img-card"><img src="assets/images/canoe-stitching-detail.png" alt="Canoe construction detail">
         <div class="caption">Detail: Spruce root stitching (watap) sealed with boiled pine resin</div>
       </div>
-      <div class="img-card"><img src="images/canoe_waterway_1780679753421.png" alt="Canoe on Canadian waterway">
+      <div class="img-card"><img src="assets/images/canoe-waterway.png" alt="Canoe on Canadian waterway">
         <div class="caption">Navigating the boreal waterways that later supported the fur trade</div>
       </div>
       <div class="fun-fact-card">
@@ -214,7 +216,7 @@
           <p>This artifact was the core transportation technology of early Canada. The early resource economy (the fur trade) and European exploration depended directly on existing Indigenous engineering. Without it, navigating the Canadian interior during the Nouvelle-France era would have been nearly impossible.</p>
         </div>
       </div>
-      <div class="panel-image"><img src="images/birchbark_canoe_1780679665378.png" alt="Birchbark Canoe"></div>
+      <div class="panel-image"><img src="assets/images/birchbark-canoe.png" alt="Birchbark Canoe"></div>
     </div>
   </section>
 
@@ -226,7 +228,7 @@
       <div class="img-card"><img src="https://torontorailwaymuseum.com/wp-content/uploads/2021/02/toronto.jpg" alt="Toronto steam locomotive">
         <div class="caption">The "Toronto" Engine: the first steam locomotive built entirely in Canada in 1853</div>
       </div>
-      <div class="img-card"><img src="images/locomotive_detail_1780679831132.png" alt="Locomotive wheel detail">
+      <div class="img-card"><img src="assets/images/locomotive-wheel-detail.png" alt="Locomotive wheel detail">
         <div class="caption">Detail: Cast iron driving wheels, steel pistons &amp; brass fittings</div>
       </div>
       <div class="img-card"><img src="https://www.metismuseum.ca/media/preview2.php?id=01819&maxwidth=820&maxheight=600" alt="Canadian railway expansion">
@@ -297,7 +299,7 @@
       <div class="img-card"><img src="https://www.invisiblethreads.com/files/dyn/ph1024/200604/46417-20060427.jpg?ts=1710583701273" alt="Hydro-electric turbine">
         <div class="caption">Generator turbine at the Toronto Power Generating Station, Niagara Falls</div>
       </div>
-      <div class="img-card"><img src="images/hydro_copper_coils_1780679843339.png" alt="Copper coil windings">
+      <div class="img-card"><img src="assets/images/hydro-copper-coils.png" alt="Copper coil windings">
         <div class="caption">Detail: Copper coil windings converting spinning motion into electricity</div>
       </div>
       <div class="img-card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/Exterior_of_Toronto_Power_Generating_Station.jpg" alt="Toronto Power Station exterior">
@@ -356,7 +358,7 @@
           <p>Hydroelectric power helped southern Ontario shift away from imported American and British coal. Cheap, reliable local electricity lowered costs for factories, mines, and streetcars, giving Canada stronger economic independence. At the same time, water diversion altered river ecosystems and affected nearby Indigenous lands.</p>
         </div>
       </div>
-      <div class="panel-image"><img src="images/hydro_turbine_1780679688166.png" alt="Hydro-Electric Turbine"></div>
+      <div class="panel-image"><img src="assets/images/hydro-turbine.png" alt="Hydro-Electric Turbine"></div>
     </div>
   </section>
 
@@ -365,10 +367,10 @@
     <h2 class="anim-1">The Canadarm (SRMS)</h2>
     <p class="slide-era anim-2">Achievements &amp; Challenges · 1981</p>
     <div class="image-grid two anim-3">
-      <div class="img-card"><img src="images/canadarm_space_1780679700830.png" alt="Canadarm deployed in space">
+      <div class="img-card"><img src="assets/images/canadarm-cargo-bay.png" alt="Canadarm deployed in space">
         <div class="caption">Canadarm deployed from the Space Shuttle cargo bay with Earth visible below</div>
       </div>
-      <div class="img-card"><img src="images/canadarm_iss_1780679790866.png" alt="Canadarm deploying satellite">
+      <div class="img-card"><img src="assets/images/canadarm-satellite.png" alt="Canadarm deploying satellite">
         <div class="caption">SRMS grappling and deploying a satellite in orbit</div>
       </div>
       <div class="fun-fact-card">
@@ -436,7 +438,7 @@
       <div class="img-card contain-light"><img src="https://d-cb.jc-cdn.com/sites/crackberry.com/files/styles/large/public/article_images/2016/05/blackberry-6210-g2g-800.jpg" alt="BlackBerry 6210">
         <div class="caption">BlackBerry 6210: calls, text messaging, and email in one handheld device</div>
       </div>
-      <div class="img-card"><img src="images/blackberry_culture_fixed.png" alt="BlackBerry in use">
+      <div class="img-card"><img src="assets/images/blackberry-office.png" alt="BlackBerry in use">
         <div class="caption">The "CrackBerry" era made constant mobile email part of office life</div>
       </div>
       <div class="fun-fact-card">
@@ -492,7 +494,7 @@
           <p>The BlackBerry 6210 put Waterloo, Ontario on the global tech map and helped define the early smartphone. It made always-on mobile work normal around the world, while also raising ongoing questions about work-life boundaries, privacy, e-waste, and mineral mining.</p>
         </div>
       </div>
-      <div class="panel-image"><img src="images/blackberry_phone_1780679713599.png" alt="BlackBerry 6210"></div>
+      <div class="panel-image"><img src="assets/images/blackberry-6210.png" alt="BlackBerry 6210"></div>
     </div>
   </section>
 
@@ -503,35 +505,35 @@
       <div class="gold-line anim-2"></div>
       <p class="body-text anim-2" style="max-width:700px;margin:14px auto 26px;color:#b0aca4">From early watercraft to mobile email, these five artifacts show how Canada's technology shifted over four centuries.</p>
       <div class="timeline anim-3" style="text-align:left">
-        <button type="button" class="timeline-item" onclick="goTo(3)">
+        <button type="button" class="timeline-item" data-goto="3">
           <span class="timeline-era">1600s</span>
           <div>
             <div class="timeline-title">Birchbark Canoe</div>
             <div class="timeline-desc">Lightweight Indigenous engineering made early river travel and trade possible.</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(5)">
+        <button type="button" class="timeline-item" data-goto="5">
           <span class="timeline-era">1853</span>
           <div>
             <div class="timeline-title">Steam Locomotive</div>
             <div class="timeline-desc">Domestic iron and steam rail linked distant colonies, at a real cost to Indigenous communities and workers.</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(7)">
+        <button type="button" class="timeline-item" data-goto="7">
           <span class="timeline-era">1906</span>
           <div>
             <div class="timeline-title">Hydro-Electric Turbine</div>
             <div class="timeline-desc">Local Niagara power reduced reliance on imported coal and supported Canadian manufacturing.</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(9)">
+        <button type="button" class="timeline-item" data-goto="9">
           <span class="timeline-era">1981</span>
           <div>
             <div class="timeline-title">Canadarm</div>
             <div class="timeline-desc">Canadian robotics became essential to Space Shuttle flights and international space projects.</div>
           </div>
         </button>
-        <button type="button" class="timeline-item" onclick="goTo(11)">
+        <button type="button" class="timeline-item" data-goto="11">
           <span class="timeline-era">2003</span>
           <div>
             <div class="timeline-title">BlackBerry</div>
@@ -601,8 +603,8 @@
         Select an option below to restart the exhibition or return to the Works Cited page.
       </p>
       <div class="restart-container anim-3">
-        <button type="button" class="restart-btn" onclick="goTo(0)">Restart Exhibition</button>
-        <button type="button" class="stay-btn" onclick="goTo(15)">Return to Works Cited</button>
+        <button type="button" class="restart-btn" data-goto="0">Restart Exhibition</button>
+        <button type="button" class="stay-btn" data-goto="15">Return to Works Cited</button>
       </div>
     </div>
   </section>
@@ -627,381 +629,8 @@
   <div class="slide-counter" id="slideCounter" style="transition:opacity 0.3s ease">01 / 17</div>
   <div class="key-hint" style="transition:opacity 0.3s ease">&larr; &rarr; or Space to navigate &middot; F for fullscreen</div>
 
-  <script>
-    const TOTAL = 17, slides = document.querySelectorAll('.slide');
-    let cur = 0, animating = false;
-
-    const labels = [
-      'Title', 'Introduction', 'Overview', 'Canoe Gallery', 'Canoe Didactic',
-      'Locomotive Gallery', 'Locomotive Didactic', 'Hydro Gallery', 'Hydro Didactic',
-      'Canadarm Gallery', 'Canadarm Didactic', 'BlackBerry Gallery', 'BlackBerry Didactic',
-      'Summary', 'Thank You', 'References', 'Restart'
-    ];
-    const groups = [0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7];
-
-    const yearTexts = [
-      'START',
-      'THEME',
-      'OVERVIEW',
-      '1600s', '1600s',
-      '1853', '1853',
-      '1906', '1906',
-      '1981', '1981',
-      '2003', '2003',
-      'SUMMARY',
-      'END',
-      'CITATIONS',
-      'RESTART'
-    ];
-
-    // Build nav dots
-    const nav = document.getElementById('slideNav');
-    let lastGroup = -1;
-    for (let i = 0; i < TOTAL; i++) {
-      if (groups[i] !== lastGroup && lastGroup !== -1) {
-        const sep = document.createElement('div');
-        sep.className = 'nav-separator';
-        nav.appendChild(sep);
-      }
-      lastGroup = groups[i];
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'nav-dot' + (i % 2 === 1 && i > 2 && i < 13 ? ' image-dot' : i % 2 === 0 && i > 2 && i < 13 ? ' panel-dot' : '');
-      if (i === 0) dot.classList.add('active');
-      dot.setAttribute('aria-label', 'Go to ' + labels[i]);
-      dot.innerHTML = '<span class="nav-label">' + labels[i] + '</span>';
-      dot.addEventListener('click', () => goTo(i));
-      dot.dataset.index = i;
-      nav.appendChild(dot);
-    }
-
-    function updateUIElements(n) {
-      const isRestart = (n === 16);
-      const counter = document.getElementById('slideCounter');
-      const hint = document.querySelector('.key-hint');
-
-      if (isRestart) {
-        nav.style.opacity = '0';
-        nav.style.pointerEvents = 'none';
-        counter.style.opacity = '0';
-        hint.style.opacity = '0';
-      } else {
-        nav.style.opacity = '1';
-        nav.style.pointerEvents = 'auto';
-        counter.style.opacity = '1';
-        hint.style.opacity = '1';
-      }
-    }
-
-    function applySlideChange(n) {
-      const prev = slides[cur];
-      prev.classList.remove('active');
-      prev.classList.remove('show-fact');
-
-      if (n === cur - 1 && slides[n].classList.contains('image-slide')) {
-        slides[n].classList.add('show-fact');
-      } else {
-        slides[n].classList.remove('show-fact');
-      }
-
-      cur = n;
-      slides[cur].classList.add('active');
-
-      nav.querySelectorAll('.nav-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === cur);
-      });
-
-      document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + TOTAL;
-      updateUIElements(cur);
-    }
-
-    function goTo(n) {
-      if (n === cur || animating || n < 0 || n >= TOTAL) return;
-      animating = true;
-
-      const shouldAnimateClock = (groups[n] !== groups[cur]);
-
-      if (shouldAnimateClock) {
-        const overlay = document.getElementById('timeClockOverlay');
-        const destLabel = document.getElementById('timeDestination');
-        destLabel.textContent = yearTexts[n];
-
-        overlay.classList.remove('active');
-        void overlay.offsetWidth;
-        overlay.classList.add('active');
-
-        setTimeout(() => {
-          applySlideChange(n);
-        }, 350);
-
-        setTimeout(() => {
-          overlay.classList.remove('active');
-          animating = false;
-        }, 700);
-      } else {
-        applySlideChange(n);
-        setTimeout(() => {
-          animating = false;
-        }, 400);
-      }
-    }
-
-    function handleNext() {
-      const activeSlide = slides[cur];
-      if (activeSlide.classList.contains('image-slide')) {
-        if (!activeSlide.classList.contains('show-fact')) {
-          activeSlide.classList.add('show-fact');
-          return;
-        }
-      }
-      goTo(cur + 1);
-    }
-
-    function handlePrev() {
-      const activeSlide = slides[cur];
-      if (activeSlide.classList.contains('image-slide')) {
-        if (activeSlide.classList.contains('show-fact')) {
-          activeSlide.classList.remove('show-fact');
-          return;
-        }
-      }
-      goTo(cur - 1);
-    }
-
-    // Fullscreen Toggle Logic
-    const fullscreenBtn = document.getElementById('fullscreenBtn');
-    const fsEnterIcon = document.getElementById('fsEnterIcon');
-    const fsExitIcon = document.getElementById('fsExitIcon');
-
-    function syncFullscreenState() {
-      const isFs = Boolean(document.fullscreenElement);
-      fullscreenBtn.setAttribute('aria-pressed', String(isFs));
-      fullscreenBtn.setAttribute('aria-label', isFs ? 'Exit fullscreen mode' : 'Enter fullscreen mode');
-      fsEnterIcon.hidden = isFs;
-      fsExitIcon.hidden = !isFs;
-    }
-
-    function toggleFullscreen() {
-      if (!document.fullscreenEnabled) return;
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-      } else {
-        document.documentElement.requestFullscreen().catch(() => {});
-      }
-    }
-
-    if (!document.fullscreenEnabled) {
-      fullscreenBtn.hidden = true;
-    } else {
-      fullscreenBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleFullscreen();
-      });
-      document.addEventListener('fullscreenchange', syncFullscreenState);
-    }
-
-    // Hamburger Menu & Navigation Overlay Logic
-    const hamburgerBtn = document.getElementById('hamburger-btn');
-    const navOverlay = document.getElementById('nav-overlay');
-
-    function setMenuOpen(open) {
-      navOverlay.classList.toggle('open', open);
-      hamburgerBtn.classList.toggle('active', open);
-      hamburgerBtn.setAttribute('aria-expanded', String(open));
-      navOverlay.setAttribute('aria-hidden', String(!open));
-    }
-
-    hamburgerBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setMenuOpen(!navOverlay.classList.contains('open'));
-    });
-
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const slideIndex = parseInt(link.dataset.slide, 10);
-        goTo(slideIndex);
-        setMenuOpen(false);
-      });
-    });
-
-    navOverlay.addEventListener('click', (e) => {
-      if (e.target === navOverlay) {
-        setMenuOpen(false);
-      }
-    });
-
-    // Keyboard Navigation
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        if (navOverlay.classList.contains('open')) {
-          setMenuOpen(false);
-          return;
-        }
-        const activeSlide = slides[cur];
-        if (activeSlide.classList.contains('show-fact')) {
-          activeSlide.classList.remove('show-fact');
-        }
-        return;
-      }
-
-      if (navOverlay.classList.contains('open')) return;
-
-      const tag = e.target && e.target.tagName;
-      const onInteractive = tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-
-      if ((e.key === 'f' || e.key === 'F') && !onInteractive && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        toggleFullscreen();
-        return;
-      }
-
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || (e.key === ' ' && !onInteractive)) {
-        e.preventDefault();
-        handleNext();
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        handlePrev();
-      }
-    });
-
-    // Touch swipe support (supporting horizontal and vertical directions)
-    let touchStartX = 0;
-    let touchStartY = 0;
-
-    document.addEventListener('touchstart', e => {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-
-    document.addEventListener('touchend', e => {
-      if (navOverlay.classList.contains('open')) return;
-
-      let parent = e.target;
-      while (parent && parent !== document.body) {
-        if (parent.scrollHeight > parent.clientHeight) {
-          const style = window.getComputedStyle(parent);
-          if (style.overflowY === 'auto' || style.overflowY === 'scroll') {
-            return;
-          }
-        }
-        parent = parent.parentElement;
-      }
-
-      const diffX = touchStartX - e.changedTouches[0].clientX;
-      const diffY = touchStartY - e.changedTouches[0].clientY;
-
-      if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
-        if (diffX > 0) handleNext();
-        else handlePrev();
-      } else if (Math.abs(diffY) > 50 && Math.abs(diffY) > Math.abs(diffX)) {
-        if (diffY > 0) handleNext();
-        else handlePrev();
-      }
-    }, { passive: true });
-
-    // Tap/Click anywhere to advance navigation (excluding interactive elements)
-    document.addEventListener('click', e => {
-      if (navOverlay.classList.contains('open')) return;
-      const isInteractive = e.target.closest('a, button, input, textarea, select, .nav-dot, .timeline-item, .hamburger-btn, .fullscreen-btn, .restart-btn, .stay-btn');
-      if (isInteractive) return;
-      const selection = window.getSelection && window.getSelection().toString();
-      if (selection) return;
-      handleNext();
-    });
-  </script>
-
-  <script>
-    // ===== SUBTLE AMBIENT BACKGROUND PARTICLES =====
-    const canvas = document.getElementById('bgCanvas');
-    const ctx = canvas.getContext('2d');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W, H, mouseX = -999, mouseY = -999;
-
-    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resize);
-    resize();
-    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-
-    const particles = [];
-    const PCOUNT = 46;
-    for (let i = 0; i < PCOUNT; i++) {
-      particles.push({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
-        r: Math.random() * 1.8 + .5,
-        o: Math.random() * .22 + .04,
-        gold: Math.random() > .55
-      });
-    }
-
-    const orbs = [
-      { x: W * .2, y: H * .3, r: 190, vx: .12, vy: .08, hue: 40, sat: 55, light: 50, o: .02 },
-      { x: W * .8, y: H * .7, r: 220, vx: -.1, vy: -.06, hue: 220, sat: 35, light: 45, o: .016 },
-      { x: W * .5, y: H * .5, r: 160, vx: .06, vy: -.1, hue: 35, sat: 45, light: 55, o: .014 }
-    ];
-
-    function drawParticles(t) {
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        const dx = p.x - mouseX, dy = p.y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist > 0 && dist < 140) {
-          p.vx += dx / dist * .018;
-          p.vy += dy / dist * .018;
-        }
-        p.x += p.vx; p.y += p.vy;
-        p.vx *= .998; p.vy *= .998;
-        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
-        if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
-        const pulse = Math.sin(t * .001 + i) * .5 + .5;
-        const alpha = p.o * (.6 + pulse * .4);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.gold ? `rgba(201,168,76,${alpha})` : `rgba(180,190,210,${alpha})`;
-        ctx.fill();
-      }
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d = dx * dx + dy * dy;
-          if (d < 15000) {
-            const alpha = .028 * (1 - d / 15000);
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(201,168,76,${alpha})`;
-            ctx.lineWidth = .5;
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function drawOrbs(t) {
-      for (const o of orbs) {
-        o.x += o.vx; o.y += o.vy;
-        if (o.x < -o.r || o.x > W + o.r) o.vx *= -1;
-        if (o.y < -o.r || o.y > H + o.r) o.vy *= -1;
-        const pulse = Math.sin(t * .0005) * .3 + .7;
-        const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
-        grad.addColorStop(0, `hsla(${o.hue},${o.sat}%,${o.light}%,${o.o * pulse})`);
-        grad.addColorStop(1, `hsla(${o.hue},${o.sat}%,${o.light}%,0)`);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function animate(t) {
-      ctx.clearRect(0, 0, W, H);
-      drawOrbs(t);
-      drawParticles(t);
-      if (!prefersReduced) requestAnimationFrame(animate);
-    }
-    requestAnimationFrame(animate);
-  </script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/background.js" defer></script>
 </body>
 
 </html>
